@@ -2,6 +2,7 @@ Backmasking is when you make masks in coadds, but place regions in individual ch
 
 # Make backmaskables
 First, make "backmaskables", i.e. smoothed difference images that draw out the features you'd like to mask using `adam_make_backmask_ims.py`. This script makes a `BACKMASK/` directory with images used to mask reflections, ghosts, cross-talk, and maybe even asteroids. They have these names:     
+
 *`SUPAXXXXXXX-all.coadd.fits`: difference images for each exposure ("coadd_cluster_SUPAXXXXXXX"-"coadd_cluster_all")
 *`SUPAXXXXXXX-all.coadd.smoothed.fits`: smoothed difference images
 
