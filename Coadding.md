@@ -5,6 +5,7 @@ The central coaddition script is `do_coadd_batch.sh`, which has several differen
     * exposure = pixel-matched to “all” for indiv exposures (needed for backmasking). This does not add exposures together, it just places 10 CCDs together pixel-matched to the “all” image.
 
 Actual coadd call examples:
+
     * all filters: `./do_coadd_batch.sh ${cluster} ${filter} 'all ...(other modes)...' conditions_file no no 2>&1 | tee -a OUT-coadd_${cluster}_${filter}_all.log`
     * lensing filter: `./do_coadd_batch.sh ${cluster} ${filter} 'all exposures good ...(other modes)...' 2>&1 | tee -a OUT-coadd_${cluster}_${filter}_all.log`
 
