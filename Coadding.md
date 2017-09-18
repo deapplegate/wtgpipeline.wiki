@@ -1,25 +1,25 @@
 The central coaddition script is `do_coadd_batch.sh`, which has several different modes:
 
-    * good = weighted-sum = measurement/lensing image
-    * all = median combined = detection image
-    * exposure = pixel-matched to “all” for indiv exposures (needed for backmasking). This does not add exposures together, it just places 10 CCDs together pixel-matched to the “all” image.
+* good = weighted-sum = measurement/lensing image
+* all = median combined = detection image
+* exposure = pixel-matched to “all” for indiv exposures (needed for backmasking). This does not add exposures together, it just places 10 CCDs together pixel-matched to the “all” image.
 
 Actual coadd call examples:
 
-    * all filters: `./do_coadd_batch.sh ${cluster} ${filter} 'all ...(other modes)...' conditions_file no no 2>&1 | tee -a OUT-coadd_${cluster}_${filter}_all.log`
-    * lensing filter: `./do_coadd_batch.sh ${cluster} ${filter} 'all exposures good ...(other modes)...' 2>&1 | tee -a OUT-coadd_${cluster}_${filter}_all.log`
+* all filters: `./do_coadd_batch.sh ${cluster} ${filter} 'all ...(other modes)...' conditions_file no no 2>&1 | tee -a OUT-coadd_${cluster}_${filter}_all.log`
+* lensing filter: `./do_coadd_batch.sh ${cluster} ${filter} 'all exposures good ...(other modes)...' 2>&1 | tee -a OUT-coadd_${cluster}_${filter}_all.log`
 
 Output examples from `~/data/MACS0416-24/W-J-B/SCIENCE/coadd_MACS0416-24_all/`:
 
-    * this does median combine for detection image
-    * if there are bright stars with large stellar halos then you need to run the stellar halo correction
-    * main output is the output image: `coadd.fits`
-    * `ds9 -rgb -colorbar no -blue W-J-B/SCIENCE/coadd_MACS0416-24_all/coadd.fits -green W-C-RC/SCIENCE/coadd_MACS0416-24_all/coadd.fits -red W-S-Z+/SCIENCE/coadd_MACS0416-24_all/coadd.fits &`
+* this does median combine for detection image
+* if there are bright stars with large stellar halos then you need to run the stellar halo correction
+* main output is the output image: `coadd.fits`
+* `ds9 -rgb -colorbar no -blue W-J-B/SCIENCE/coadd_MACS0416-24_all/coadd.fits -green W-C-RC/SCIENCE/coadd_MACS0416-24_all/coadd.fits -red W-S-Z+/SCIENCE/coadd_MACS0416-24_all/coadd.fits &`
 
 Other outputs:
 
-    * `*.sub.fits` are sky subtracted images
-    * `*.resamp.fits` are resampled images
+* `*.sub.fits` are sky subtracted images
+* `*.resamp.fits` are resampled images
 
 ## coaddition of flags and weights
 
