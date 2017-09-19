@@ -1,3 +1,4 @@
+## Running coadd scripts
 The central coaddition script is `do_coadd_batch.sh`, which has several different modes:
 
 * good = weighted-sum = measurement/lensing image
