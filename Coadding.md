@@ -26,3 +26,7 @@ Other outputs:
 We can only read the flag values when detecting objects.  Since detection is done on the “all” image, it's `coadd.flag.fits` and `coadd.weight.fits` in the `coadd_${cluster}_all/` directory that are the important ones. So, for example, the rings are not flagged for the “good” coadd image, which is fine (in fact, in the 'good' mode the flags come from a simple ic command: `ic -p 8 '16 1 %1 1e-6 < ?' coadd.weight.fits > coadd.flag.fits`).
 
 Note that the rings don't show up in the weights.
+
+## coaddition and swarp
+The primary tool used for coaddition is `swarp`. Where `scamp` left off (with astrometric calibrated headers), `swarp` now picks up. For more on the particular header keywords which are relevant for projection (e.g. the tranformation matrix, which is currently encoded in CD1_1,CD1_2,CD2_1,CD2_2, and was previously contained in CDELT1 and CDELT2, as well as the very simple things encoded within CTYPE1, CTYPE2, CRVAL1, CRVAL2, CRPIX1, CRPIX2, and EQUINOX) must be carried over from the `scamp` output, see here: http://www.stsci.edu/hst/HST_overview/documents/multidrizzle/ch44.html
+ 
