@@ -5,6 +5,18 @@ The central coaddition script is `do_coadd_batch.sh`, which has several differen
 * all = median combined = detection image
 * exposure = pixel-matched to “all” for indiv exposures (needed for backmasking). This does not add exposures together, it just places 10 CCDs together pixel-matched to the “all” image.
 
+Within `do_coadd_batch.sh` many subscripts are called, but they basically correspond to three different tasks:
+
+1. Make catalogs
+2. Make sky-subtracted images (`*.sub.fits` are sky subtracted images)
+3. Run `swarp` and make coadds
+
+The ones which make the catalogs and the sky-subtracted images happen in the "all" mode only, hence the "all" mode must come first in the list. If you would like to not have to re-make the cats and sub.fits images, then you can indicate that with the last two entries on the command line (e.g. `./do_coadd_batch.sh ${cluster} ${filter} 'all ...(other modes)...' conditions_file yes yes`), the 1st `yes` indicates keeping the catalogs and the 2nd indicates keeping the sub.fits images. The part after that runs swarp, which has three main scripts (along with one that adds the ring-mask and one that updates the coadd header):
+
+1. `prepare_coadd_swarp.sh`: makes the header files for the individual chips (images and flags) and the coadds (e.g. `coadd.head`)
+2. `resample_coadd_swarp_para.sh`: resamples the individual chips (images and flags) without coadding yet (this can be done in parallel). `*.resamp.fits` are resampled outputs.
+3. `perform_coadd_swarp.sh`: actually coadds the resampled chips producing `coadd.fits`, `coadd.flag.fits`, and `coadd.weight.fits`
+
 Actual coadd call examples:
 
 * all filters: `./do_coadd_batch.sh ${cluster} ${filter} 'all ...(other modes)...' conditions_file no no 2>&1 | tee -a OUT-coadd_${cluster}_${filter}_all.log`
@@ -16,11 +28,6 @@ Output examples from `~/data/MACS0416-24/W-J-B/SCIENCE/coadd_MACS0416-24_all/`:
 * if there are bright stars with large stellar halos then you need to run the stellar halo correction
 * main output is the output image: `coadd.fits`
 * `ds9 -rgb -colorbar no -blue W-J-B/SCIENCE/coadd_MACS0416-24_all/coadd.fits -green W-C-RC/SCIENCE/coadd_MACS0416-24_all/coadd.fits -red W-S-Z+/SCIENCE/coadd_MACS0416-24_all/coadd.fits &`
-
-Other outputs:
-
-* `*.sub.fits` are sky subtracted images
-* `*.resamp.fits` are resampled images
 
 ## coaddition of flags and weights
 
