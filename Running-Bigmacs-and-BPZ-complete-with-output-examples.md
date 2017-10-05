@@ -35,7 +35,7 @@
 	<li><code>fit_locus.py</code>: runs Bigmacs to fit zp&#39;s from star catalog. It is run like <code>python fit_locus.py --file ${photdir}/${cluster}.stars.split_apers.cat --columns ${photdir}/${cluster}.qc.columns --extension 1 --bootstrap 5 --l -s --output ${photdir}/BIGMACS_output/ 2&gt;&amp;1 | tee -a OUT-bigmacs-fit_locus.log</code> and will fit zps with SDSS using <code> -s </code> or 2MASS using <code> -j </code>.<br />
 		The final output ends up here: <code>${photdir}/${cluster}.bigmacs_cleaned_offsets.list</code></li>
 </ul>
-<p>Then the BIGMACSAPPLY mode calibrates the magnitudes in the catalog using the zps calculated by Bigmacs. The zps are saved to the cat headers, and the images (coadd.fits) headers, as well as applying ZPs from <code>${photdir}/${cluster}.bigmacs_cleaned_offsets.list</code> to the catalogs (mag -&gt; mag + zp)</p>
+<p>Then the BIGMACSAPPLY mode calibrates the magnitudes in the catalog using the zps calculated by Bigmacs. The zps are saved to the cat headers, and the images (coadd.fits) headers, as well<a href="http://www.stsci.edu/~dcoe/BPZ/quickstart.html">BPZ manual</a> as applying ZPs from <code>${photdir}/${cluster}.bigmacs_cleaned_offsets.list</code> to the catalogs (mag -&gt; mag + zp)</p>
 <p>It is run like this:</p>
 <ul>
 	<li><code>./adam_bigmacs-apply_zps.py -i ${photdir}/${cluster}.stars.split_apers.cat -o ${photdir}/${cluster}.stars.calibrated.cat -z ${photdir}/${cluster}.bigmacs_cleaned_offsets.list</code></li>
@@ -47,7 +47,7 @@
 	<li><code>MACS1226+21.calibrated.cat</code>: this is <code>MACS1226+21.unstacked.split_apers.cat</code> with the zps applied</li>
 </ul>
 <h2>BPZ: running the program and understanding the output</h2>
-<p>BPZ documentation with outputs explained here: http://www.stsci.edu/~dcoe/BPZ/quickstart.html</p>
+<p>BPZ documentation with outputs explained here: <a href="http://www.stsci.edu/~dcoe/BPZ/quickstart.html">BPZ manual</a></p>
 <p>Then I run BPZ using <code>adam_bpz_wrapper.py</code></p>
 <p>These are the BPZ input files:</p>
 <ul>
