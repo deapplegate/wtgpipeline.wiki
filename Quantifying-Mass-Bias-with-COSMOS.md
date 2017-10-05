@@ -1,5 +1,6 @@
 Python Packages Needed:
 
+* cython
 * pymc: conda install https://repo.continuum.io/pkgs/free/linux-64/pymc-2.3.6-np111py27_2.tar.bz2
 * astroconda stuff
 
