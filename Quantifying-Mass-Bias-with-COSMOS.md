@@ -1,3 +1,8 @@
+Python Packages Needed:
+
+* pymc: conda install https://repo.continuum.io/pkgs/free/linux-64/pymc-2.3.6-np111py27_2.tar.bz2
+* astroconda stuff
+
 <div>oldcat = ldac.openObjectFile(&#39;/u/ki/dapple/nfs12/cosmos/cosmos.cat&#39;)</div>
 <div>newcat=ldac.openObjectFile(&quot;/u/ki/dapple/nfs12/cosmos/ultravista_cosmos/newphotcat/cosmos.matched.cat&quot;)</div>
 <div>&nbsp;</div>
