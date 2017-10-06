@@ -2,7 +2,8 @@ Once you have BPZ format photo-z files for cosmos-30 and for the subset of filte
 
 Note that whenever there is quoted text
 > like this
-That means it's refering to something that's either not entirely clear to me, not entirely necessary, or referencing something that's yet-to-be-completed.
+
+That means it's referring to something that's either not entirely clear to me, not entirely necessary, or referencing something that's yet-to-be-completed.
 
 ## Python Packages Needed:
 
