@@ -10,8 +10,8 @@ Once you have BPZ format photo-z files for cosmos-30 and for the subset of filte
 <div>oldcat = ldac.openObjectFile(&#39;/u/ki/dapple/nfs12/cosmos/cosmos.cat&#39;)</div>
 <div>newcat=ldac.openObjectFile(&quot;/u/ki/dapple/nfs12/cosmos/ultravista_cosmos/newphotcat/cosmos.matched.cat&quot;)</div>
 <div>&nbsp;</div>
-__still a bit confused on which cosmos-BPZ output is being used__
-__No matter what the case there will be more work to do__
+_I am still a bit confused on which cosmos-BPZ output is being used._
+_No matter what the case there will be more work to do._
 
 ## Mass bias with COSMOS code roadmap (IN PROGRESS)
 Read this before running anything, see the "Running the scripts" section for a more code-like step-by-step guide to running these scripts.
