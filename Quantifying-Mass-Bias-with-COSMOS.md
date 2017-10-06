@@ -17,40 +17,43 @@ Once you have BPZ format photo-z files for cosmos-30 and for the subset of filte
 ## Mass bias with COSMOS code roadmap (IN PROGRESS)
 Read this before running anything, see the "Running the scripts" section for a more code-like step-by-step guide to running these scripts.
 
-1.) prep_cosmos_run.py:prepSourceFiles 
+1.) `prep_cosmos_run.py:prepSourceFiles` 
  - Consolidates bpz files and applies photo-z quality cuts (has some directory structure assumed to find files)
 
 Next, create "master fields" that will be lensed by fake clusters
 
-2.) prep_cosmos_run.py:createMasterFields
+2.) `prep_cosmos_run.py:createMasterFields`
   - cuts out Suprimecam sized fields from COSMOS, preserving density and spacial distriubtions
 
-3.) prep_cosmos_run.py:createBootstrapFields
+3.) `prep_cosmos_run.py:createBootstrapFields`
   - draws with replacement from cosmos catalog and places galaxies randomly in (x,y). Use to generate high S/N sims.
 
-4.) prep_cosmos_run.py:createCatalogs
+4.) `prep_cosmos_run.py:createCatalogs`
   - input is a set of redshifts and masses of clusters to simulate. Will create a fake sim file for each input cluster on each master field generated from step 2. These clusters have been "lensed" in the sense that a shear has been assigned to the galaxies in the mock catalog based on how it would look had it been lensed by a cluster of a given mass and redshift.
 
 > Optional part 4b introduces contamination to see it's effect. It was determined that this had a small effect in the first phase of WtG, but it's something that will have to be checked again eventually.
+> 
 > 4b.) run_addContamination.py
 >   - takes sims created in step 3 and adds a given % of cluster contamination, by pulling galaxies at cluster redshift and adding more to the catalog.
 
-5.) submit_mlsims.sh
+5.) `submit_mlsims.sh`
   - creates submission scripts for SLAC batch system to run nfwfit on all generated sim files. Some hard coding about filter groups to submit.
-  - submission scripts fed to batch queue via photorunner.sh
+  - submission scripts fed to batch queue via `photorunner.sh`
 
-6.) preprocess_cosmos_sims.py 
+6.) `preprocess_cosmos_sims.py` 
   - runs after nfwfit on sim cats. Converts pdf scan of likelihood to samples.
 
-> I guess there is a 2nd way to do step 7, but I'm not sure how it's different. For now, I suggest ignoring this version of step 7 and doing 7a and 7b together
+> Apparently there is a 2nd way to do step 7, but I'm not sure how it's different. For now, I suggest ignoring this version of step 7 and doing 7a and 7b together instead
+> 
 > 7.) makebiasplot.py
 >   - takes output from nfwfits and creates a pretty plot of the results.
+> 
 > or 
 
-7a.) process_cosmos_sims.py:consolidate(processPklDir(dir))
+7a.) `process_cosmos_sims.py:consolidate(processPklDir(dir))`
   - reads in results from preprocess, and computes summary statistics. Returned as object
 
-7b.) process_cosmos_sims_plots:publicationBias
+7b.) `process_cosmos_sims_plots:publicationBias`
   - takes multiple versions of output from 7a and plots.
   - note, some code commented, dealing with plotting vs contamination 
 
