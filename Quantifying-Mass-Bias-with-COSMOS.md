@@ -1,5 +1,9 @@
 Once you have BPZ format photo-z files for cosmos-30 and for the subset of filters, then you can begin to make mock clusters (sometimes confusingly referred to as "simulated clusters", or simply "sims") from the COSMOS field to calculate the impact that different selection cuts have on the bias and scatter of our WL mass measurements. This is a roadmap for doing that with the wtgpipeline.
 
+Note that whenever there is quoted text
+> like this
+That means it's refering to something that's either not entirely clear to me, not entirely necessary, or referencing something that's yet-to-be-completed.
+
 ## Python Packages Needed:
 
 * cython
@@ -11,8 +15,9 @@ Once you have BPZ format photo-z files for cosmos-30 and for the subset of filte
 <div>newcat=ldac.openObjectFile(&quot;/u/ki/dapple/nfs12/cosmos/ultravista_cosmos/newphotcat/cosmos.matched.cat&quot;)</div>
 <div>&nbsp;</div>
 
-> I am still a bit confused on which cosmos-BPZ output is being used.
-> No matter what the case there will be more work to do.
+> I am still a bit confused on which cosmos-BPZ output is being used. I believe (95% confident) that it's the old version of BPZ run on the old cosmos catalog. This is fine, since the magnitudes haven't changed (hence our BPZ photo-z's shouldn't have changed), the only thing that's changed in the new COSMOS catalog are the redshifts. I will re-verify that the magnitudes don't change.
+> It's notable that the new catalog has been selected differently (based on K-band, instead of I-band), hence it's possible that there may be some changes in the overall galaxy population, but the vast majority of the detections can be found in both, so we don't expect significant changes.
+> No matter what the case, there will be more work to do on the step that comes before the COSMOS Mass Bias stuff, because I (adam) have to run the new version of BPZ on several different filter combinations to get the Mass Bias/Scatter for all of the filter-combinations that will enter into the next fgas project. And it will have to be run on all the different clusters, not just the 27 clusters from the wtg project that have 5-filters and have been completed. But, for now, let's start with these 27 clusters and the filter combination UGRIZ.
 
 ## Mass bias with COSMOS code roadmap (IN PROGRESS)
 Read this before running anything, see the "Running the scripts" section for a more code-like step-by-step guide to running these scripts.
