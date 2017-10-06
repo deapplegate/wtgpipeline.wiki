@@ -54,26 +54,34 @@ or
 
 ## Running the scripts
 1.) IN PYTHON
-```import prep_cosmos_run as pcr
+```
+import prep_cosmos_run as pcr
 pcr.prepSourceFiles('UGRIZ', '/u/ki/dapple/nfs22/cosmossims2017/')
 pcr.createMasterFields('/u/ki/dapple/nfs22/cosmossims2017/UGRIZ/')
 pcr.createBootstrapFields('/u/ki/dapple/nfs22/cosmossims2017/UGRIZ/')
-pcr.createCatalogs('/u/ki/dapple/nfs22/cosmossims2017/UGRIZ/')```
+pcr.createCatalogs('/u/ki/dapple/nfs22/cosmossims2017/UGRIZ/')
+```
 Note: As of Friday October 6th, the stuff above appears to be working
 
 2.) ON COMMAND LINE, SENT TO BATCH
-```./submit_mlsims.sh /u/ki/dapple/nfs22/cosmossims2017 UGRIZ 5
-./photorunner.sh ./simqueue/ ./simqueue/log short 256```
+```
+./submit_mlsims.sh /u/ki/dapple/nfs22/cosmossims2017 UGRIZ 5
+./photorunner.sh ./simqueue/ ./simqueue/log short 256
+```
 
 3.) ONCE FINISHED ON BATCH QUEUE, RUN THIS ON COMMAND LINE
-```python preprocess_cosmos_sims.py /u/ki/dapple/nfs22/cosmossims2017/UGRIZ/nocontam/maxlike/```
+```
+python preprocess_cosmos_sims.py /u/ki/dapple/nfs22/cosmossims2017/UGRIZ/nocontam/maxlike/
+```
 
 4.) IN PYTHON
-```import prep_cosmos_run as pcr
+```
+import prep_cosmos_run as pcr
 results = pcs.consolidate(pcs.processPklDir('/u/ki/dapple/nfs22/cosmossims2017/UGRIZ/nocontam/maxlike', ‘out2’))
 pcs.publicationBias
 import process_cosmos_sims_plots as pcsp
-pcsp.plotZCompact(results)```
+pcsp.plotZCompact(results)
+```
 
 ## Where do these notes come from?
 So, I've constructed these from stepping through Doug's notes. Mine should be more detailed and more useful, but in the event that I've messed something up, one should refer back to these notes and/or email Doug and Adam.
