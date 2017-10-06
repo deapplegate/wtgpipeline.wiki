@@ -13,9 +13,10 @@ That means it's referring to something that's either not entirely clear to me, n
 
 ## Catalogs we're comparing (IN PROGRESS)
 There are two catalogs to consider. These two:
-<div>oldcat = ldac.openObjectFile(&#39;/u/ki/dapple/nfs12/cosmos/cosmos.cat&#39;)</div>
-<div>newcat=ldac.openObjectFile(&quot;/u/ki/dapple/nfs12/cosmos/ultravista_cosmos/newphotcat/cosmos.matched.cat&quot;)</div>
-<div>&nbsp;</div>
+```
+oldcat = ldac.openObjectFile('/u/ki/dapple/nfs12/cosmos/cosmos.cat')
+newcat = ldac.openObjectFile('/u/ki/dapple/nfs12/cosmos/ultravista_cosmos/newphotcat/cosmos.matched.cat')
+```
 
 The newer one has been id-matched to the first one. It should be the case that the new catalog is simply a clone of the old one, but with more accurate photo-z's. However they are selected differently (old one is I-band selected and the new one is K-band selected), so that's not exactly the case, though it seems to be a pretty good approximation.
 
