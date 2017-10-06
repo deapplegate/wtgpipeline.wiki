@@ -1,11 +1,81 @@
-Python Packages Needed:
+Once you have BPZ format photo-z files for cosmos-30 and for the subset of filters, then you can begin to make mock clusters (sometimes confusingly referred to as "simulated clusters", or simply "sims") from the COSMOS field to calculate the impact that different selection cuts have on the bias and scatter of our WL mass measurements. This is a roadmap for doing that with the wtgpipeline.
+
+## Python Packages Needed:
 
 * cython
 * pymc: conda install https://repo.continuum.io/pkgs/free/linux-64/pymc-2.3.6-np111py27_2.tar.bz2
 * astroconda stuff
 
+## Catalogs we're comparing (IN PROGRESS)
 <div>oldcat = ldac.openObjectFile(&#39;/u/ki/dapple/nfs12/cosmos/cosmos.cat&#39;)</div>
 <div>newcat=ldac.openObjectFile(&quot;/u/ki/dapple/nfs12/cosmos/ultravista_cosmos/newphotcat/cosmos.matched.cat&quot;)</div>
 <div>&nbsp;</div>
+
+## Mass bias with COSMOS code roadmap (IN PROGRESS)
+Read this before running anything, see the "Running the scripts" section for a more code-like step-by-step guide to running these scripts.
+
+1.) prep_cosmos_run.py:prepSourceFiles 
+ - Consolidates bpz files and applies photo-z quality cuts (has some directory structure assumed to find files)
+
+Next, create "master fields" that will be lensed by fake clusters
+
+2.) prep_cosmos_run.py:createMasterFields
+  - cuts out Suprimecam sized fields from COSMOS, preserving density and spacial distriubtions
+
+__or__
+
+2.) prep_cosmos_run.py:createBootstrapFields
+  - draws with replacement from cosmos catalog and places galaxies randomly in (x,y). Use to generate high S/N sims.
+
+3.) prep_cosmos_run.py:createCatalogs
+  - input is a set of redshifts and masses of clusters to simulate. Will create a fake sim file for each input cluster on each master field generated from step 2.
+
+4.) run_addContamination.py
+  - takes sims created in step 3 and adds a given % of cluster contamination, by pulling galaxies at cluster redshift and adding more to the catalog.
+
+5.) submit_mlsims.sh
+  - creates submission scripts for SLAC batch system to run nfwfit on all generated sim files. Some hard coding about filter groups to submit.
+  - submission scripts fed to batch queue via photorunner.sh
+
+6.) preprocess_cosmos_sims.py 
+  - runs after nfwfit on sim cats. Converts pdf scan of likelihood to samples.
+
+7.) makebiasplot.py or  
+  - takes output from nfwfits and creates a pretty plot of the results.
+
+or 
+
+7a.) process_cosmos_sims.py:consolidate(processPklDir(dir))
+  - reads in results from preprocess, and computes summary statistics. Returned as object
+
+7b.) process_cosmos_sims_plots:publicationBias
+  - takes multiple versions of output from 7a and plots.
+  - note, some code commented, dealing with plotting vs contamination 
+
+## Running the scripts
+1.) IN PYTHON
+import prep_cosmos_run as pcr
+pcr.prepSourceFiles('UGRIZ', '/u/ki/dapple/nfs22/cosmossims2017/')
+pcr.createMasterFields('/u/ki/dapple/nfs22/cosmossims2017/UGRIZ/')
+pcr.createBootstrapFields('/u/ki/dapple/nfs22/cosmossims2017/UGRIZ/')
+pcr.createCatalogs('/u/ki/dapple/nfs22/cosmossims2017/UGRIZ/')
+Note: As of Friday October 6th, the stuff above appears to be working
+
+2.) ON COMMAND LINE, SENT TO BATCH
+./submit_mlsims.sh /u/ki/dapple/nfs22/cosmossims2017 UGRIZ 5
+./photorunner.sh ./simqueue/ ./simqueue/log short 256
+
+3.) ONCE FINISHED ON BATCH QUEUE, RUN THIS ON COMMAND LINE
+python preprocess_cosmos_sims.py /u/ki/dapple/nfs22/cosmossims2017/UGRIZ/nocontam/maxlike/
+
+4.) IN PYTHON
+import prep_cosmos_run as pcr
+results = pcs.consolidate(pcs.processPklDir('/u/ki/dapple/nfs22/cosmossims2017/UGRIZ/nocontam/maxlike', ‘out2’))
+pcs.publicationBias
+import process_cosmos_sims_plots as pcsp
+pcsp.plotZCompact(results)
+
+## Where do these notes come from?
+So, I've constructed these from stepping through Doug's notes. Mine should be more detailed and more useful, but in the event that I've messed something up, one should refer back to these notes and/or email Doug and Adam.
 <div>Doug&#39;s early detailed BPZ notes: <a href="https://drive.google.com/open?id=0B2F_5IejjX_fOUtROU5VWjNtRkdjWlpZZnBXWFNfOW51MVRB">dougs_notes_cosmos_sim.txt</a></div>
 <div>Doug&#39;s later more script-like BPZ notes: <a href="https://drive.google.com/open?id=0B2F_5IejjX_fdVFSWmN4QTYyNTBQX0QtNGp4M0dvWVM3RURR">cosmos_sims.txt</a></div>
