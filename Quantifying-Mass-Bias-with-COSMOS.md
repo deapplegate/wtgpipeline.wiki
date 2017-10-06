@@ -17,7 +17,9 @@ That means it's referring to something that's either not entirely clear to me, n
 <div>&nbsp;</div>
 
 > I am still a bit confused on which cosmos-BPZ output is being used. I believe (95% confident) that it's the old version of BPZ run on the old cosmos catalog. This is fine, since the magnitudes haven't changed (hence our BPZ photo-z's shouldn't have changed), the only thing that's changed in the new COSMOS catalog are the redshifts. I will re-verify that the magnitudes don't change.
+>
 > It's notable that the new catalog has been selected differently (based on K-band, instead of I-band), hence it's possible that there may be some changes in the overall galaxy population, but the vast majority of the detections can be found in both, so we don't expect significant changes.
+>
 > No matter what the case, there will be more work to do on the step that comes before the COSMOS Mass Bias stuff, because I (adam) have to run the new version of BPZ on several different filter combinations to get the Mass Bias/Scatter for all of the filter-combinations that will enter into the next fgas project. And it will have to be run on all the different clusters, not just the 27 clusters from the wtg project that have 5-filters and have been completed. But, for now, let's start with these 27 clusters and the filter combination UGRIZ.
 
 ## Mass bias with COSMOS code roadmap (IN PROGRESS)
