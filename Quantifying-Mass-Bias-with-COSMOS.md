@@ -86,6 +86,7 @@ pcsp.plotZCompact(results)
 ```
 
 ## Where do these notes come from?
-So, I've constructed these from stepping through Doug's notes. Mine should be more detailed and more useful, but in the event that I've messed something up, one should refer back to these notes and/or email Doug and Adam.
+So, I've constructed these from stepping through Doug's notes. Mine should be more detailed and more useful, but in the event that I've messed something up, one should refer back to these notes and/or email Adam, and he will email Doug if more info is needed.
 <div>Doug&#39;s early detailed BPZ notes: <a href="https://drive.google.com/open?id=0B2F_5IejjX_fOUtROU5VWjNtRkdjWlpZZnBXWFNfOW51MVRB">dougs_notes_cosmos_sim.txt</a></div>
 <div>Doug&#39;s later more script-like BPZ notes: <a href="https://drive.google.com/open?id=0B2F_5IejjX_fdVFSWmN4QTYyNTBQX0QtNGp4M0dvWVM3RURR">cosmos_sims.txt</a></div>
+(Note: Chances are, you don't have access to these files, but that's fine, they aren't that important, just ask if you need them)
