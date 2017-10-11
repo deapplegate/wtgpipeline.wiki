@@ -51,6 +51,7 @@ Next, create "master fields" that will be lensed by fake clusters
 5.) `submit_mlsims.sh`
   - creates submission scripts for SLAC batch system to run nfwfit on all generated sim files. Some hard coding about filter groups to submit.
   - submission scripts fed to batch queue via `photorunner.sh`
+  - will have to re-run this the submit_mlsims.sh/photorunner.sh combination until all jobs run successfully, this is not very difficult since submit_mlsims.sh is setup to only repeat things that failed.
 
 6.) `preprocess_cosmos_sims.py` 
   - runs after nfwfit on sim cats. Converts pdf scan of likelihood to samples.
@@ -85,6 +86,7 @@ Note: As of Friday October 6th, the stuff above appears to be working
 ./submit_mlsims.sh /u/ki/dapple/nfs22/cosmossims2017 UGRIZ 5
 ./photorunner.sh ./simqueue/ ./simqueue/log short 256
 ```
+will have to re-run this the `submit_mlsims.sh`/`photorunner.sh` combination until all jobs run successfully, this is not very difficult since `submit_mlsims.sh` is setup to only repeat things that failed (it's smart!).
 
 3.) ONCE FINISHED ON BATCH QUEUE, RUN THIS ON COMMAND LINE
 ```
@@ -93,8 +95,8 @@ python preprocess_cosmos_sims.py /u/ki/dapple/nfs22/cosmossims2017/UGRIZ/noconta
 
 4.) IN PYTHON
 ```
-import prep_cosmos_run as pcr
-results = pcs.consolidate(pcs.processPklDir('/u/ki/dapple/nfs22/cosmossims2017/UGRIZ/nocontam/maxlike', ‘out2’))
+import process_cosmos_sims as pcs
+results = pcs.consolidate(pcs.processPklDir("/u/ki/dapple/nfs22/cosmossims2017/UGRIZ/nocontam/maxlike", "out2"))
 pcs.publicationBias
 import process_cosmos_sims_plots as pcsp
 pcsp.plotZCompact(results)
