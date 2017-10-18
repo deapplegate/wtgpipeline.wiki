@@ -1,7 +1,13 @@
-To get photometric redshifts, we use BPZ. This wiki explains how to run BPZ within the wtgpipeline, and even shows some output examples. To understand the details of BPZ, see the documentation here: <a href="http://www.stsci.edu/~dcoe/BPZ/quickstart.html">BPZ manual</a>
+After completing the photometric measurements and calibrations, it's on to photometric redshifts with BPZ. This wiki explains how to run BPZ within the wtgpipeline, and even shows some output examples (i.e. files you can go look at to get a better understanding of the output). To understand the details of BPZ, see the documentation here: <a href="http://www.stsci.edu/~dcoe/BPZ/quickstart.html">BPZ manual</a>
 
 <h2>BPZ: running the program and understanding the output</h2>
-<p>After completing the photometric measurements and calibrations, run BPZ using <code>adam_bpz_wrapper.py</code></p>
+<p> It can be run by first introducing some of the needed variables with `bpz.ini` and then running BPZ using <code>adam_bpz_wrapper.py</code></p>
+
+```
+. bpz.ini
+./adam_bpz_wrapper.py
+```
+
 <p>These are the BPZ input files:</p>
 <ul>
 	<li><code>MACS1226+21.calibrated.alter.cat</code>: this is slightly modified version of <code>MACS1226+21.calibrated.cat</code>, where <code>add_dummy_ifilter</code> has been run within <code>adam_bpz_wrapper.py</code> which has put SeqNr in the first column, dropped the &quot;APER-&quot; columns while keeping the &quot;APER1-&quot; columns, and added &quot;new Subaru W-S-I+ filter&quot; in if it was not there already</li>
