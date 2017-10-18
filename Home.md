@@ -2,16 +2,20 @@ Welcome to the wtgpipeline wiki!
 
 This is a long-overdue attempt to document this pipeline. Here goes nothing!
 
-1. preprocessing:
+1. preprocessing
+```
 do_Subaru_preprocess_10_2_adam.sh do_Subaru_preprocess_10_2_simple.sh do_Subaru_preprocess_10_3_adam.sh do_Subaru_preprocess_10_3_simple.sh do_Subaru_preprocess_adam.sh do_Subaru_preprocess_config8.sh do_Subaru_preprocess_notes.sh do_Subaru_preprocess_template.sh
 
 if including the BFcorr, then you have to use process_science_4channels_eclipse_para-noos_BFCTcorr.sh instead!!!
 if you haven't yet done distribute sets, then do this:./distribute_sets_subaru.sh ${SUBARUDIR} ${run}_${filter}/SCIENCE ${ending} 1000 ${SUBARUDIR}/SUBARU.list
-
+```
 2. distribute sets and mask
+```
 adam_do_masking_master.sh (old versions: distribute_sets_subaru.sh and do_masking.sh OR instructions.sh)
-
-3. directories changed from $filter_$run to $filter AND setup header files (for each ${filter}) AND do the cross-talk correction
+```
+3. Directories and headers changed. Cross-talk correction applied.
+```
+directories changed from $filter_$run to $filter AND setup header files (for each ${filter}) AND do the cross-talk correction
 ./adam_do_linking_filter_dirs.sh ${cluster} ${filter_run_pairs}
 ./adam_do_update_headers.sh ${cluster} ${filter_run_pairs}
 
@@ -27,30 +31,36 @@ ln -s /nfs/slac/g/ki/ki18/anja/SUBARU/${cluster}/${filter}_*/WEIGHTS/SUPA*.fits 
 b.) setup header files (for each ${filter})
 ./update_config_header.sh /nfs/slac/g/ki/ki18/anja/SUBARU/${cluster}/${filter}/SCIENCE SUBARU ${cluster}
 c.) do the cross talk correction for 10_3 ONLY!
-
+```
 4. initial astrometry
+```
 have `mode=astrom` in do_Subaru_register_4batch.sh
 ./do_Subaru_register_4batch.sh ${cluster} 2MASS astrom "W-J-B W-C-RC W-S-Z+"
 OR if in SDSS footprint: SDSS DR10 Finding Chart Tool at skyserver.sdss.org
 ./do_Subaru_register_4batch.sh ${cluster} SDSS-R6 astrom "W-J-B W-J-V W-C-RC W-C-IC W-S-Z+" 
 after astrometry call check the output plots in /nfs/slac/g/ki/ki18/anja/SUBARU/${cluster}/${filter}/SCIENCE/astrom_scamp_2MASS/plots
-
+```
 5. illumination correction ( see Evernote)
+```
 before running simple_ic.py, I need to have OBJNAME in all images (and consistent in all images). Might as well do the same for OBJECT and MYOBJ too.
 I also should rename PPRUN to PPRUN0 and have filter_run be the pattern for PPRUN
 ipython develop_simple_ic/simple_ic.py
-
+```
 6. final astrometry
+```
 have `mode=photom` in do_Subaru_register_4batch.sh
 ./do_Subaru_register_4batch.sh ${cluster} 2MASS photom "W-J-B W-C-RC W-S-Z+"
 OR if in SDSS footprint: SDSS DR10 Finding Chart Tool at skyserver.sdss.org
 ./do_Subaru_register_4batch.sh ${cluster} SDSS-R6 photom "W-J-B W-J-V W-C-RC W-C-IC W-S-Z+"
 check the output plots in /nfs/slac/g/ki/ki18/anja/SUBARU/${cluster}/${filter}/SCIENCE/astrom_photom_scamp_2MASS/plots
-
+```
 7. [Coadding](https://github.com/deapplegate/wtgpipeline/wiki/Coadding)
 
 8. [Coadd Masking](https://github.com/deapplegate/wtgpipeline/wiki/Coadd-masking:-Backmasking,-Stellar-Halo-Suppression,-and-Star-Asteroid-Coadd-level-Masking)
 
+9. [Photometry](https://github.com/deapplegate/wtgpipeline/wiki/Photometry-and-Running-Bigmacs)
+
+10. [Photo-Zs](https://github.com/deapplegate/wtgpipeline/wiki/Photometric-Redshifts-with-BPZ)
 
 ***
 
