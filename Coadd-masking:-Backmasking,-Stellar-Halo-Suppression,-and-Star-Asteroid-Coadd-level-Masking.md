@@ -3,9 +3,8 @@ Once the coadds are made, there is a 2nd-round of masking which takes place on t
 ## Backmasking
 Backmasking steps are as follows (see Evernote for more info, including examples of things to look for when masking):
 
-1.) adam_make_backmask_ims.py: Make exposure-coadd minus all-coadd images and then smooths them. (e.g. `ipython -i -- adam_make_backmask_ims.py /nfs/slac/g/ki/ki18/anja/SUBARU/MACS1226+21/W-C-RC/SCIENCE/`). This also spits out all of the specific calls to `baskmask.py` that you'll need to put the regions in place.
-
-2.) backmask.py: then use ds9 to make regions in the smoothed-difference coadds and copy them over to the chip-level using `backmask.py` (e.g. `ipython -i -- backmask.py /nfs/slac/g/ki/ki18/anja/SUBARU/MACS0416-24/W-C-RC/SCIENCE/BACKMASK/SUPA0125907-all.coadd.smoothed.fits /nfs/slac/g/ki/ki18/anja/SUBARU/MACS0416-24/W-C-RC_*/SCIENCE/SUPA0125907_[0-9]*OCF.fits`)
+1. adam_make_backmask_ims.py: Make exposure-coadd minus all-coadd images and then smooths them. (e.g. `ipython -i -- adam_make_backmask_ims.py /nfs/slac/g/ki/ki18/anja/SUBARU/MACS1226+21/W-C-RC/SCIENCE/`). This also spits out all of the specific calls to `baskmask.py` that you'll need to put the regions in place.
+2. backmask.py: then use ds9 to make regions in the smoothed-difference coadds and copy them over to the chip-level using `backmask.py` (e.g. `ipython -i -- backmask.py /nfs/slac/g/ki/ki18/anja/SUBARU/MACS0416-24/W-C-RC/SCIENCE/BACKMASK/SUPA0125907-all.coadd.smoothed.fits /nfs/slac/g/ki/ki18/anja/SUBARU/MACS0416-24/W-C-RC_*/SCIENCE/SUPA0125907_[0-9]*OCF.fits`)
 
 Note: I don't fully trust these scripts, they need work. So make sure the regions you save ARE ACTUALLY BEING SAVED, because python may tell you it's saving them when it's really not.
 
