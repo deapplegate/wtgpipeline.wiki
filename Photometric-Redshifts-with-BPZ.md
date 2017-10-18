@@ -1,0 +1,1 @@
+To get photometric redshifts, we use BPZ. This wiki explains how to run BPZ within the wtgpipeline, and even shows some output examples.
