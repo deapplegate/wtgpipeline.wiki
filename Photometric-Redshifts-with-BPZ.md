@@ -1,7 +1,7 @@
 After completing the photometric measurements and calibrations, it's on to photometric redshifts with BPZ. This wiki explains how to run BPZ within the wtgpipeline, and even shows some output examples (i.e. files you can go look at to get a better understanding of the output). To understand the details of BPZ, see the documentation here: <a href="http://www.stsci.edu/~dcoe/BPZ/quickstart.html">BPZ manual</a>
 
 <h2>BPZ: running the program</h2>
-It can be run by first introducing some of the needed variables with `bpz.ini` and then running BPZ using `adam_bpz_wrapper.py`:
+It can be run by first introducing some of the needed variables with <code>bpz.ini</code> and then running BPZ using <code>adam_bpz_wrapper.py</code>:
 
 ```
 . bpz.ini
