@@ -1,10 +1,29 @@
 Once the coadds are made, there is a 2nd-round of masking which takes place on the lensing-band only (or at least, as long as the lensing band is the same as the detection band this is the case). This comes in three parts: Backmasking, Stellar Halo Suppression, and Star/Asteroid Coadd-level Masking. The Backmasking uses coadd-level information to make chip-level masks/regions. The Stellar rings (only if bright stars are present) subtracts the halo signature around bright stars and where the brightest part of the rings are seen, a mask is placed. Lastly, after re-making the coadds with the backmasking/autosuppresion finished, the asteroids and bright stars are masked from the final coadds.
 
 ## Backmasking
-Backmasking steps are as follows (see Evernote for more info, including examples of things to look for when masking):
+Backmasking is when you make masks in coadds, but place regions in individual chips (i.e. `SUPA*_[0-9].reg` files) so regions are placed on individual chip exposures with `backmask.py`. Backmasking steps are as follows (see Evernote for more info, including examples of things to look for when masking):
 
-1. adam_make_backmask_ims.py: Make exposure-coadd minus all-coadd images and then smooths them. (e.g. `ipython -i -- adam_make_backmask_ims.py /nfs/slac/g/ki/ki18/anja/SUBARU/MACS1226+21/W-C-RC/SCIENCE/`). This also spits out all of the specific calls to `baskmask.py` that you'll need to put the regions in place.
-2. backmask.py: then use ds9 to make regions in the smoothed-difference coadds and copy them over to the chip-level using `backmask.py` (e.g. `ipython -i -- backmask.py /nfs/slac/g/ki/ki18/anja/SUBARU/MACS0416-24/W-C-RC/SCIENCE/BACKMASK/SUPA0125907-all.coadd.smoothed.fits /nfs/slac/g/ki/ki18/anja/SUBARU/MACS0416-24/W-C-RC_*/SCIENCE/SUPA0125907_[0-9]*OCF.fits`)
+1. adam_make_backmask_ims.py: Make "backmaskables", i.e. smoothed exposure-coadd minus all-coadd images that draw out the features you'd like to mask. (e.g. `ipython -i -- adam_make_backmask_ims.py /nfs/slac/g/ki/ki18/anja/SUBARU/MACS1226+21/W-C-RC/SCIENCE/`). This also spits out all of the specific calls to `baskmask.py` that you'll need to put the regions in place. This script makes a `BACKMASK/` directory with images used to mask reflections, ghosts, cross-talk, and maybe even asteroids. They have these names:     
+
+* `SUPAXXXXXXX-all.coadd.fits`: difference images for each exposure ("coadd_cluster_SUPAXXXXXXX"-"coadd_cluster_all")
+* `SUPAXXXXXXX-all.coadd.smoothed.fits`: smoothed difference images
+
+Set up options at the top of the script first:
+```
+#BEFORE RUNNING CODE (1): set make_smoothed if you want smoothed images for all types of coadd differences (all, gabodsid, gabrot)
+#BEFORE RUNNING CODE (2): set make_gabodsid and make_gabrot to determine the types of coadd differences you want to make (makes "all" always), can make gabodsid & gabrot as well
+
+make_smoothed=1                                                                                                                                                    
+make_gabodsid=0
+make_gabrot=0
+```
+
+2. backmask.py: then use ds9 to make regions in the smoothed-difference coadds and copy them over to the chip-level using `backmask.py` (e.g. `ipython -i -- backmask.py /nfs/slac/g/ki/ki18/anja/SUBARU/MACS0416-24/W-C-RC/SCIENCE/BACKMASK/SUPA0125907-all.coadd.smoothed.fits /nfs/slac/g/ki/ki18/anja/SUBARU/MACS0416-24/W-C-RC_*/SCIENCE/SUPA0125907_[0-9]*OCF.fits`). More examples:
+```
+ipython -i -- backmask.py /nfs/slac/g/ki/ki18/anja/SUBARU/${cluster}/W-C-RC/SCIENCE/BACKMASK/${supa}-all.coadd.smoothed.fits /nfs/slac/g/ki/ki18/anja/SUBARU/${cluster}/W-C-RC_*/SCIENCE/${supa}_[0-9]*${ending}.fits
+
+ipython -i -- backmask.py /nfs/slac/g/ki/ki18/anja/SUBARU/MACS0416-24/W-C-RC/SCIENCE/BACKMASK/SUPA0125912-all.coadd.smoothed.fits /nfs/slac/g/ki/ki18/anja/SUBARU/MACS0416-24/W-C-RC_*/SCIENCE/SUPA0125912_[0-9]*OCF.fits
+```
 
 Note: I don't fully trust these scripts, they need work. So make sure the regions you save ARE ACTUALLY BEING SAVED, because python may tell you it's saving them when it's really not.
 
