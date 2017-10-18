@@ -1,6 +1,6 @@
 Welcome to the wtgpipeline wiki!
 
-This is a long-overdue attempt to document this pipeline. Here goes nothing!
+These are the image processing steps that come before lensing measurements are made:
 
 1. preprocessing
 ```
@@ -61,6 +61,8 @@ check the output plots in /nfs/slac/g/ki/ki18/anja/SUBARU/${cluster}/${filter}/S
 9. [Photometry](https://github.com/deapplegate/wtgpipeline/wiki/Photometry-and-Running-Bigmacs)
 
 10. [Photo-Zs](https://github.com/deapplegate/wtgpipeline/wiki/Photometric-Redshifts-with-BPZ)
+
+Once lensing measurements have been completed, there are other important steps like [Quantifying the Mass Bias with COSMOS](https://github.com/deapplegate/wtgpipeline/wiki/Quantifying-Mass-Bias-with-COSMOS)
 
 ***
 
