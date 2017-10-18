@@ -1,4 +1,4 @@
-## Running Photometry Scripts
+## Photometry Scripts
 
 The main photometry script, which measures the magnitudes of each detection in each filter and then calibrates those mags with bigmacs, is `adam_do_photometry.sh`. <p> <code>adam_do_photometry.sh</code> has been modified from the previous script <code>do_photometry.sh</code> with these upgrades:</p>
 <ol>
@@ -16,6 +16,7 @@ The main photometry script, which measures the magnitudes of each detection in e
 	<li>BIGMACSAPPLY: apply the zp&#39;s to the catalogs (mag -&gt; mag + zp)</li>
 </ol>
 
+## Running the photometry scripts
 After making sure that all of the filters for this cluster are included in `cluster_cat_filters.dat`, you can run it like this:
 ```
 export cluster=MACS1226+21 ;export INSTRUMENT=SUBARU ;export SUBARUDIR=/nfs/slac/g/ki/ki18/anja/SUBARU/
