@@ -62,7 +62,8 @@ others:
 
 Note: Remember to back up all region files! backup_rings.sh will do that ... and give you a clue about the directory structure.
 
-## finish all of the backmasking/autosuppression, then apply all of the regions to the final coadds and remake the coadds
+## Re-make masked coadds
+Finish all of the backmasking/autosuppression, then apply all of the regions to the final coadds and remake the coadds using `adam_reg2weights-maybe_coadd_catchup.sh`. First `vim adam_reg2weights-maybe_coadd_catchup.sh` and make sure you've commented out any of the stuff you don't want to do, then run it:
 `./adam_reg2weights-maybe_coadd_catchup.sh ${cluster} "W-C-RC_2010-11-04" > OUT-backmask_catchup.log 2>&1`
 
 ## star and asteroid coadd-level masking
