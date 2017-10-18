@@ -1,11 +1,12 @@
-<h2>Bigmacs: running the program and understanding the output</h2>
-<p>Photometry master script is <code>adam_do_photometry.sh</code>. This has been modified from the previous script <code>do_photometry.sh</code> with these upgrades:</p>
+## Running Photometry Scripts
+
+The main photometry script, which measures the magnitudes of each detection in each filter and then calibrates those mags with bigmacs, is `adam_do_photometry.sh`. <p> <code>adam_do_photometry.sh</code> has been modified from the previous script <code>do_photometry.sh</code> with these upgrades:</p>
 <ol>
 	<li>runs the newest Bigmacs version of the SLR</li>
 	<li>uses the &quot;*_APER1-*&quot; scalar column (the second component of the &quot;*_APER-*&quot; vector in the ldac catalogs)</li>
 	<li>writes the ZP and ZP_ERR into image headers (all <code>coadd.fits</code> files) in addition to applying them to the catalogs</li>
 </ol>
-<p><code>adam_do_photometry.sh</code> has 6 modes:</p>
+<p>This script has 6 modes which must be run in order:</p>
 <ol>
 	<li>PHOTO: measures photometry</li>
 	<li>MERGE: merges filters</li>
@@ -15,20 +16,7 @@
 	<li>BIGMACSAPPLY: apply the zp&#39;s to the catalogs (mag -&gt; mag + zp)</li>
 </ol>
 
-## Running Photometry Scripts
-
-The main photometry script, which measures the magnitudes of each detection in each filter and then calibrates those mags with bigmacs, is `adam_do_photometry.sh`. This script has several modes which must be run in order:
-
-* PHOTO
-* MERGE
-* STARS
-* SDSS (not sure if this is needed only when it's in SDSS, or if it's just never needed)
-* BIGMACSCALIB
-* BIGMACSAPPLY 
-
-First make sure that all of the filters for this cluster are included in `cluster_cat_filters.dat`.
-
-You can run it like this:
+After making sure that all of the filters for this cluster are included in `cluster_cat_filters.dat`, you can run it like this:
 ```
 export cluster=MACS1226+21 ;export INSTRUMENT=SUBARU ;export SUBARUDIR=/nfs/slac/g/ki/ki18/anja/SUBARU/
 export detect_filter=W-C-RC;export lensing_filter=W-C-RC
@@ -40,7 +28,8 @@ Then, after it's verified that the output in `~/data/photlogs/` shows that every
 #or is it?: ./adam_do_photometry.sh ${cluster} ${detect_filter} ${lensing_filter} aper MERGE STARS SDSS BIGMACSCALIB BIGMACSAPPLY
 ```
 
-<p>The last two are the ones that run Bigmacs, and can be run like this:</p>
+<h2>Bigmacs: running the program and understanding the output</h2>
+<p>The last two modes run Bigmacs, and can be run like this:</p>
 <p><code>./adam_do_photometry.sh ${cluster} ${detect_filter} ${lensing_filter} aper MERGE STARS BIGMACSCALIB BIGMACSAPPLY 2&gt;&amp;1 | tee -a OUT-adam_do_photometry-MERGE_STARS_BIGMACSCALIB_BIGMACSAPPLY.log</code></p>
 <p>For real Bigmacs output data, see example directory here:<br />
 	<code>/nfs/slac/g/ki/ki18/anja/SUBARU/MACS1226+21/PHOTOMETRY_W-C-RC_aper</code></p>
