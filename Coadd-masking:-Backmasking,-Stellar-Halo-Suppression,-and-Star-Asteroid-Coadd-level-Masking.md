@@ -2,8 +2,8 @@ Once the coadds are made, there is a 2nd-round of masking which takes place on t
 
 ## Backmasking (see Evernote for more info, including examples of things to look for when masking)
 
-1.) adam_make_backmask_ims.py: Make exposure-coadd minus all-coadd images and then smooths them. (e.g. `ipython -i -- adam_make_backmask_ims.py /nfs/slac/g/ki/ki18/anja/SUBARU/MACS1226+21/W-C-RC/SCIENCE/`). This also spits out all of the specific calls to `baskmask.py` that you'll need to put the regions in place.
-2.) backmask.py: then use ds9 to make regions in the smoothed-difference coadds and copy them over to the chip-level using `backmask.py` (e.g. `ipython -i -- backmask.py /nfs/slac/g/ki/ki18/anja/SUBARU/MACS0416-24/W-C-RC/SCIENCE/BACKMASK/SUPA0125907-all.coadd.smoothed.fits /nfs/slac/g/ki/ki18/anja/SUBARU/MACS0416-24/W-C-RC_*/SCIENCE/SUPA0125907_[0-9]*OCF.fits`)
+    1.) adam_make_backmask_ims.py: Make exposure-coadd minus all-coadd images and then smooths them. (e.g. `ipython -i -- adam_make_backmask_ims.py /nfs/slac/g/ki/ki18/anja/SUBARU/MACS1226+21/W-C-RC/SCIENCE/`). This also spits out all of the specific calls to `baskmask.py` that you'll need to put the regions in place.
+    2.) backmask.py: then use ds9 to make regions in the smoothed-difference coadds and copy them over to the chip-level using `backmask.py` (e.g. `ipython -i -- backmask.py /nfs/slac/g/ki/ki18/anja/SUBARU/MACS0416-24/W-C-RC/SCIENCE/BACKMASK/SUPA0125907-all.coadd.smoothed.fits /nfs/slac/g/ki/ki18/anja/SUBARU/MACS0416-24/W-C-RC_*/SCIENCE/SUPA0125907_[0-9]*OCF.fits`)
 
 Note: I don't fully trust these scripts, they need work. So make sure the regions you save ARE ACTUALLY BEING SAVED, because python may tell you it's saving them when it's really not.
 
@@ -12,8 +12,8 @@ Note from Doug: I think transferMasks.py is another tool that can be used to pla
 
 ## Stellar Rings (see Evernote)
 
-1.) adam_make_autosuppression_ims.py #makes autosuppression directory with images that can be used to place stellar halos. This might help too: `adam_use_fix_autosuppression.sh` 
-2.) Make rings by fitting ~/wtgpipeline/rings.reg on top of individual stars at the chip-level in ds9. Here are some old notes on how I did this from Evernote, I'm not sure how accurate this is, but it's a decent guideline:
+    1.) adam_make_autosuppression_ims.py #makes autosuppression directory with images that can be used to place stellar halos. This might help too: `adam_use_fix_autosuppression.sh` 
+    2.) Make rings by fitting ~/wtgpipeline/rings.reg on top of individual stars at the chip-level in ds9. Here are some old notes on how I did this from Evernote, I'm not sure how accurate this is, but it's a decent guideline:
 ```
     1.) open /nfs/slac/g/ki/ki18/anja/SUBARU/MACS0416-24/W-C-RC/SCIENCE/coadd_MACS0416-24_all/coadd.fits in ds9 and for each star, load in ~/bonnpipeline/rings.reg and place the rings in the appropriate positions
     2.) when all of the rings are in place in the coadd_all, then save to ring_template_MACS0416-24.reg and make a backup somewhere just in case
@@ -50,8 +50,8 @@ Note from Doug: I think transferMasks.py is another tool that can be used to pla
         ./move_suppression.sh MACS0416-24 W-C-RC  $ending
         Currently $ending would be "OCF", once the IC works, it should be "OCFR".
 ```
-3.) batch_suppress.sh: This actually subtracts the gradual increase in counts approaching a ring. (e.g run it like `./batch_suppress.sh MACS0416-24 W-C-RC /nfs/slac/g/ki/ki18/anja/SUBARU/MACS0416-24/W-C-RC/SCIENCE/autosuppression $ending $queue ` and probably $queue should be "long" or "long -W 7000")
-4.) This puts the regions in the right spot for them to be applied to the coadds. (e.g run it like `./move_suppression.sh MACS0416-24 W-C-RC $ending`)
+    3.) batch_suppress.sh: This actually subtracts the gradual increase in counts approaching a ring. (e.g run it like `./batch_suppress.sh MACS0416-24 W-C-RC /nfs/slac/g/ki/ki18/anja/SUBARU/MACS0416-24/W-C-RC/SCIENCE/autosuppression $ending $queue ` and probably $queue should be "long" or "long -W 7000")
+    4.) This puts the regions in the right spot for them to be applied to the coadds. (e.g run it like `./move_suppression.sh MACS0416-24 W-C-RC $ending`)
 
 Note: Pat at some point wrote a utility that took in a text file of the ra & dec positions of all the bright stars and automatically output the individual image region files using the scamp headers...looks like that file is called create_rings.py.
 others:
