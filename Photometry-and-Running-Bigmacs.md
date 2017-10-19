@@ -9,7 +9,7 @@ The main photometry script, which measures the magnitudes of each detection in e
 <p>This script has 6 modes which must be run in order:</p>
 <ol>
 	<li>PHOTO: measures photometry</li>
-	<li>MERGE: merges filters</li>
+	<li>MERGE: combine catalogs from different filters into one </li>
 	<li>STARS: identifies stars</li>
 	<li>SDSS: matches catalog to SDSS</li>
 	<li>BIGMACSCALIB: runs Bigmacs to get&nbsp;zp&#39;s for each band&nbsp;</li>
