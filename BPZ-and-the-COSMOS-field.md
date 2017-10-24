@@ -1,0 +1,2 @@
+For how to run BPZ in wtgpipeline in general, see [Photometric Redshifts with BPZ](https://github.com/deapplegate/wtgpipeline/wiki/Photometric-Redshifts-with-BPZ).
+For how to get a Mass Bias from this catalog, see 
