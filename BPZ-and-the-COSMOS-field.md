@@ -85,3 +85,5 @@ Have to figure out how to match up remaining filters:
 * ultravista Y-band probably isn't comparable to the DECam Y-band, but this relationship can be explored by once Lucie processes the DECam-imaged COSMOS field.
 * The CFHT u-band is comparable to the DECam u-band.
 * is 'i_c' the CFHT i-band? (maybe it's the W-C-IC tophat filter?)
+
+(NOTE: We'll need to look at ugrizY, ugriz, BVRIZ, and BVRI. For one of our clusters we've got only 4 bands (BVRI) and we'd like to get a p(z) mass out of it if possible.)
