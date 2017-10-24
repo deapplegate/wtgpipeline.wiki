@@ -77,6 +77,11 @@ nobj = # of galaxies considered in that filter (detected and high ODDS >= 0.95)
 
 ## To be continued...
 
-Still some things that must be figured out. Mainly with the filters and with making this script more flexible to run different configurations, do it on the batch/etc, include the spec-z comparison, etc.
+Still some things must be figured out. Mainly with the filters and with making this script more flexible to run different configurations, do it on the batch/etc, include the spec-z comparison, etc. As well as figuring out which final COSMOS catalog to use.
 
-Have to figure out how to match up remaining filters. Most of them are handled, but we should talk about SUBARU W-C-RC and W-C-IC. Also, is the ultravista Y band comparable to the DECam Y band? What about the CFHT u band and the DECam u-band?
+Have to figure out how to match up remaining filters:
+
+* SUBARU W-C-RC and W-C-IC aren't in the COSMOS catalog (I think), but that's fine, just use W-S-R+ and W-S-I+ instead ('rp' and 'ip')
+* ultravista Y-band probably isn't comparable to the DECam Y-band, but this relationship can be explored by once Lucie processes the DECam-imaged COSMOS field.
+* The CFHT u-band is comparable to the DECam u-band.
+* is 'i_c' the CFHT i-band? (maybe it's the W-C-IC tophat filter?)
