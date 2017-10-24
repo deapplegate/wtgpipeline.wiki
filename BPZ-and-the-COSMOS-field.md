@@ -75,6 +75,8 @@ dmag = magnitude offset which should be applied (added) to the photometry (zp_of
 nobj = # of galaxies considered in that filter (detected and high ODDS >= 0.95)
 ```
 
+## To be continued...
+
 Still some things that must be figured out. Mainly with the filters and with making this script more flexible to run different configurations, do it on the batch/etc, include the spec-z comparison, etc.
 
 Have to figure out how to match up remaining filters. Most of them are handled, but we should talk about SUBARU W-C-RC and W-C-IC. Also, is the ultravista Y band comparable to the DECam Y band? What about the CFHT u band and the DECam u-band?
