@@ -82,7 +82,7 @@ Still some things must be figured out. Mainly with the filters and with making t
 Have to figure out how to match up remaining filters:
 
 * SUBARU W-C-RC and W-C-IC aren't in the COSMOS catalog (I think), but that's fine, just use W-S-R+ and W-S-I+ instead ('rp' and 'ip')
-* ultravista Y-band probably isn't comparable to the DECam Y-band, but this relationship can be explored by once Lucie processes the DECam-imaged COSMOS field.
+* There is an HSC Y-band, but is it in the `matched.cosmos.cat` file we're currently using? The ultravista Y-band probably isn't comparable to the DECam Y-band, but it's worth looking into anyway. This relationship can be explored by once Lucie processes the DECam-imaged COSMOS field.
 * The CFHT u-band is comparable to the DECam u-band.
 * is 'i_c' the CFHT i-band? (maybe it's the W-C-IC tophat filter?)
 
