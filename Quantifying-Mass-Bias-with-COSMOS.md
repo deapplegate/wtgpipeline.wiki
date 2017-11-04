@@ -71,6 +71,7 @@ Next, create "master fields" that will be lensed by fake clusters
   - note, some code commented, dealing with plotting vs contamination 
 
 ## Running the scripts
+Note: all steps 1-4 are now in one place, see here: cosmos_mass_bias_calc_driver.sh
 1.) IN PYTHON
 ```
 import prep_cosmos_run as pcr
