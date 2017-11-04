@@ -72,6 +72,9 @@ Next, create "master fields" that will be lensed by fake clusters
 
 ## Running the scripts
 Note: all steps 1-4 are now in one place, see here: cosmos_mass_bias_calc_driver.sh
+## toggle between the old catalog and the new one by changing `cat_switch` in `prep_cosmos_run.py`
+## toggle from using single point zp_best to drawing a random sample from the p(z) dist'n by changing `zchoice` to `dist ` or `point` in `cosmos_sim.py`
+
 1.) IN PYTHON
 ```
 import prep_cosmos_run as pcr
