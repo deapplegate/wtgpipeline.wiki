@@ -50,6 +50,10 @@ Next, create "master fields" that will be lensed by fake clusters
 
 5.) `submit_mlsims.sh`
   - creates submission scripts for SLAC batch system to run nfwfit on all generated sim files. Some hard coding about filter groups to submit.
+  - example of a submission script: `~/wtgpipeline/simqueue/p5.BVRIZ.0.20.12.00.0.sim`
+```
+bsub -W 9 -R rhel60 -oo /nfs/slac/g/ki/ki18/anja/SUBARU/cosmossims2017_CATnewcat_matched-Zpoint/BVRIZ/nocontam/maxlike/cutout_z_drawn_z=0.20_mass=12.00_0.log  ./maxlike_simdriver.py -o /nfs/slac/g/ki/ki18/anja/SUBARU/cosmossims2017_CATnewcat_matched-Zpoint/BVRIZ/nocontam/maxlike/cutout_z_drawn_z=0.20_mass=12.00_0.out -i /nfs/slac/g/ki/ki18/anja/SUBARU/cosmossims2017_CATnewcat_matched-Zpoint/BVRIZ/cutout_z_drawn_z=0.20_mass=12.00_0.cat -p /nfs/slac/g/ki/ki18/anja/SUBARU/cosmossims2017_CATnewcat_matched-Zpoint/BVRIZ/pdz.pkl -b /nfs/slac/g/ki/ki18/anja/SUBARU/cosmossims2017_CATnewcat_matched-Zpoint/BVRIZ/bpz.cat
+```
   - submission scripts fed to batch queue via `photorunner.sh`
   - will have to re-run this the submit_mlsims.sh/photorunner.sh combination until all jobs run successfully, this is not very difficult since submit_mlsims.sh is setup to only repeat things that failed.
 
