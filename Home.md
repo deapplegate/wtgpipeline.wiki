@@ -1,5 +1,20 @@
 Welcome to the wtgpipeline wiki!
 
+In order to get cluster lensing masses, you're going to have to work your way through the ten steps:
+
+1. Preprocessing/ISR/Brighter-Fatter Correction
+2. Distribute Sets and Mask
+3. Directories and Headers changed. Cross-talk Correction applied.
+4. Initial Astrometry
+5. Illumination Correction                                                                                                                                                         
+6. Final astrometry
+7. Coadding
+8. Coadd Masking
+9. Photometric Measurement and Calibration
+10. Photometric Redshifts
+
+Steps 11 (measure CC masses) and 12 (measure p(z) masses) are yet to come.
+
 These are the image processing steps that come before lensing measurements are made:
 
 1. preprocessing
@@ -74,4 +89,5 @@ If there are problems, or questions about which versions of certain scripts to u
 Everything in `wtgpipeline` came directly from one of these two script collections.
 
 Here are some further pipeline-specific resources:
-https://sites.google.com/site/applegatearchive/software
+* Doug's software site: https://sites.google.com/site/applegatearchive/software
+* Pat's Photometric zeropoint calibration *BigMacs*:https://github.com/patkel/big-macs-calibrate
