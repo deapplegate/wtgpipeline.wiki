@@ -29,6 +29,9 @@ The newer one has been id-matched to the first one. It should be the case that t
 ## Mass bias with COSMOS code roadmap
 Read this before running anything, see the "Running the scripts" section for a more code-like step-by-step guide to running these scripts.The master/driver script that runs all of these steps in succession is `cosmos_mass_bias_calc_driver.sh`
 
+As it says at the very top of `cosmos_mass_bias_calc_driver.sh`, there is a preliminary "step 0" that comes before the subsequent steps, and that is to open up adam_cosmos_options.py and choose which options you're going to use for running this 
+ok, the way it works is that adam_cosmos_options.py writes out the needed variables to cosmos_mass_bias.ini
+
 1.) `simcl_scatter_sim_driver.py` runs `prep_cosmos_run.py:prepSourceFiles` 
  - Consolidates bpz files and applies photo-z quality cuts (has some directory structure assumed to find files)
 
