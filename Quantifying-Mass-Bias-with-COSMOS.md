@@ -32,13 +32,10 @@ Read this before running anything, see the "Running the scripts" section for a m
 1.) `prep_cosmos_run.py:prepSourceFiles` 
  - Consolidates bpz files and applies photo-z quality cuts (has some directory structure assumed to find files)
 
+
 Next, create "master fields" that will be lensed by fake clusters
 
-2.) `prep_cosmos_run.py:createMasterFields`
-  - cuts out Suprimecam sized fields from COSMOS, preserving density and spacial distriubtions
-
-3.) `prep_cosmos_run.py:createBootstrapFields`
-  - draws with replacement from cosmos catalog and places galaxies randomly in (x,y). Use to generate high S/N sims.
+2.) #adam-SHNT#
 
 4.) `prep_cosmos_run.py:createCatalogs`
   - input is a set of redshifts and masses of clusters to simulate. Will create a fake sim file for each input cluster on each master field generated from step 2. These clusters have been "lensed" in the sense that a shear has been assigned to the galaxies in the mock catalog based on how it would look had it been lensed by a cluster of a given mass and redshift.
