@@ -5,11 +5,17 @@ Note that whenever there is quoted text
 
 That means it's referring to something that's either not entirely clear to me, not entirely necessary, or referencing something that's yet-to-be-completed.
 
-## Python Packages Needed:
+## Setup stuff
+
+### Python Packages Needed:
 
 * cython
 * pymc: conda install https://repo.continuum.io/pkgs/free/linux-64/pymc-2.3.6-np111py27_2.tar.bz2
 * astroconda stuff
+
+### Setup and compile the *.pyx files
+
+adam_make_pyx_setup.sh
 
 ## Catalogs we're comparing (IN PROGRESS)
 There are two catalogs to consider. These two:
