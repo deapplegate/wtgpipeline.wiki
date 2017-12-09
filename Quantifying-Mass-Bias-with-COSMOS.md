@@ -7,13 +7,13 @@ That means it's referring to something that's either not entirely clear to me, n
 
 ## Setup stuff
 
-### Python Packages Needed:
+#### Python Packages Needed:
 
 * cython
 * pymc: conda install https://repo.continuum.io/pkgs/free/linux-64/pymc-2.3.6-np111py27_2.tar.bz2
 * astroconda: I recommend getting all necessary astronomy python stuff from astroconda
 
-### Setup and compile the *.pyx files
+#### Setup and compile the *.pyx files
 
 You can compile all of the .pyx files by running `make_pyx_setup.sh` with the one input being your anaconda path.
 ```
@@ -43,7 +43,8 @@ Step 2 involves selecting source files to draw from (BPZ output files that have 
 
 1. `simcl_scatter_sim_driver.py` first runs `prep_cosmos_run.prepSourceFiles` which consolidates bpz files and applies some very simple cuts (has some directory structure assumed to find files)
 
-2. `simcl_scatter_sim_driver.py` then runs `scatter_sims.createPrecutSimFiles` which first generates some blank fields from the cosmos catalog (referred to as "master fields") using `cosmos_sim.bootstrapField` that will be lensed by fake clusters in the next step.
+2. `simcl_scatter_sim_driver.py` then runs `scatter_sims.createPrecutSimFiles` which first generates some blank fields from the cosmos catalog (referred to as "master fields") using `cosmos_sim.bootstrapField` that will be lensed by fake clusters in the next step. `cosmos_sim.bootstrapField` draws with replacement from cosmos catalog and places galaxies randomly in (x,y). It's used to generate high S/N sims.
+> Note that there is an alternative to `cosmos_sim.bootstrapField` for generating the "master fields". `cosmos_sim.extractField` extracts objects directly from bpz catalog w/ respect to position, from a random center position using periodic boundary conditions. Doug explains that this "cuts out Suprimecam sized fields from COSMOS, preserving density and spacial distributions", whereas `cosmos_sim.bootstrapField` "draws with replacement from cosmos catalog and places galaxies randomly in (x,y). Use to generate high S/N sims." So, for if preserving density and spacial distributions is important, we might want to try this. For a wrapper around this alternative method, see `prep_cosmos_run.createMasterFields`.
 
 3. `simcl_scatter_sim_driver.py` runs `scatter_sims.createPrecutSimFiles` which then assigns a shear value to the randomly selected fields using `cosmos_sim.createCutoutSuite` based upon the assumption of an NFW profile of the redshifts and masses you provide the function as inputs. This, in effect, is "lensing" the blank field by assigning a shear to the galaxies in the master catalog based on how it would look had it been lensed by a cluster of mass M at redshift z.
 
@@ -52,12 +53,22 @@ How are the mass M and redshift z chosen? Well, we're looping over real-observed
 INPUT:
 
 * from our-bpz-photoz catalogs (`.../PHOTOMETRY_W-C-IC_${filterset}/COSMOS_PHOTOZ.APER.1.CWWSB_capak.list.all.bpz.tab`) in the chosen set of filters, and the equivalent probabilities table (`.../PHOTOMETRY_W-C-IC_${filterset}/COSMOS_PHOTOZ.APER.1.CWWSB_capak.list.all.probs`)
-* and the main catalog `cosmos` (only true z's contribute from that cat)
+* and the main catalog `cosmos` (only true z's contribute from that cat), and the catalog with cosmos photometric info `cosmos30`
 
 OUTPUT:
 
 * makes `bpz.cat` out of our-bpz-photoz matched to `cosmos` (possibly with basic cuts) and sets `bpz['BPZ_Z_S' and 'zspec'] = cosmos['zp_best']`
 * and makes `pdz.pkl` file from  is also generated and matched to `cosmos`
+
+INPUT:
+* from bpzfile: `/u/ki/dapple/nfs12/cosmos/ultravista_cosmos/newphotcat/cosmos.matched.zp.cat`
+* & reconfile :`'/u/ki/dapple/nfs12/cosmos/simulations/clusters_2012-05-17/%s/bpz.cat' % (cluster)`
+* & looping over clusters in `~/wtgpipeline/simclusterlist`
+OUTPUT:
+* makes `/nfs/slac/g/ki/ki18/anja/SUBARU/cosmos/simcl_start_with_dougs/%s.%s.%s.master_%d.cat' % ( cluster, filter, image, i)` using `cs.bootstrapField`
+  	- 
+ -> makes `/nfs/slac/g/ki/ki18/anja/SUBARU/cosmos/simcl_start_with_dougs/cutout_z_drawn_z=%1.2f_mass=%2.2f_%d.cat and cutout_z_drawn_z=%1.2f_mass=%2.2f_%d.momento` using cs.createCutoutSuite
+  	- input is a set of redshifts and masses of clusters to simulate. Will create a fake sim file for each input cluster on each master field generated from step 2.
 
 > Optional part 2b introduces contamination to see it's effect. It was determined that this had a small effect in the first phase of WtG, but it's something that will have to be checked again eventually (see figure 8 of wtg paper #1).
 > 
