@@ -49,6 +49,11 @@ Step 2 involves selecting source files to draw from (BPZ output files that have 
 
 How are the mass M and redshift z chosen? Well, we're looping over real-observed-clusters (as opposed to ideal fake clusters well spaced-out in z and M). This is necessary because you can only replicate certain cuts (e.g. Red Sequence cuts) if you base your measurements and plots of bias/scatter upon real clusters we had observed. Anyway, that's why I've used the shorthand *realsimcls* (real simulated clusters), as opposed to *idealsimcls* (idealized simulated clusters).
 
+INPUT: from our-bpz-photoz catalogs (`.../PHOTOMETRY_W-C-IC_${filterset}/COSMOS_PHOTOZ.APER.1.CWWSB_capak.list.all.bpz.tab`) in the chosen set of filters
+OUTPUT:
+* make `bpz.cat` out of our-bpz-photoz matched to `cosmos` (possibly with basic cuts) and sets `bpz['BPZ_Z_S' and 'zspec'] = cosmos['zp_best']`
+* makes `pdz.pkl` file from `.../PHOTOMETRY_W-C-IC_${filterset}/COSMOS_PHOTOZ.APER.1.CWWSB_capak.list.all.probs` is also generated and matched to `cosmos`
+
 > Optional part 2b introduces contamination to see it's effect. It was determined that this had a small effect in the first phase of WtG, but it's something that will have to be checked again eventually (see figure 8 of wtg paper #1).
 > 
 > 2b.) run_addContamination.py: takes sims created in step 3 and adds a given % of cluster contamination, by pulling galaxies at cluster redshift and adding more to the catalog.
