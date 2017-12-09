@@ -20,21 +20,6 @@ You can compile all of the .pyx files by running `make_pyx_setup.sh` with the on
 ./make_pyx_setup.sh ${anaconda_path}
 ```
 
-## Catalogs we're comparing (IN PROGRESS)
-There are two catalogs to consider. These two:
-```
-oldcat = ldac.openObjectFile('/u/ki/dapple/nfs12/cosmos/cosmos.cat')
-newcat = ldac.openObjectFile('/u/ki/dapple/nfs12/cosmos/ultravista_cosmos/newphotcat/cosmos.matched.cat')
-```
-
-The newer one has been id-matched to the first one. It should be the case that the new catalog is simply a clone of the old one, but with more accurate photo-z's. However they are selected differently (old one is I-band selected and the new one is K-band selected), so that's not exactly the case, though it seems to be a pretty good approximation.
-
-> I am still a bit confused on which cosmos-BPZ output is being used. I believe (95% confident) that it's the old version of BPZ run on the old cosmos catalog. This is fine, since the magnitudes haven't changed (hence our BPZ photo-z's shouldn't have changed), the only thing that's changed in the new COSMOS catalog are the redshifts. I will re-verify that the magnitudes don't change.
->
-> It's notable that the new catalog has been selected differently (based on K-band, instead of I-band), hence it's possible that there may be some changes in the overall galaxy population, but the vast majority of the detections can be found in both, so we don't expect significant changes.
->
-> No matter what the case, there will be more work to do on the step that comes before the COSMOS Mass Bias stuff, because I (adam) have to run the new version of BPZ on several different filter combinations to get the Mass Bias/Scatter for all of the filter-combinations that will enter into the next fgas project. And it will have to be run on all the different clusters, not just the 27 clusters from the wtg project that have 5-filters and have been completed. But, for now, let's start with these 27 clusters and the filter combination UGRIZ.
-
 ## Mass bias with COSMOS 5-step roadmap
 This is a step-by-step guide to running the scripts that generate plots of the mass bias and scatter. 
 
@@ -102,7 +87,22 @@ This makes the plots. The master script is `adam_make_cosmos_sims_finalplots.py`
 
 5b.) `process_cosmos_sims_plots:publicationBias`
   - takes multiple versions of output from 7a and plots.
-  - note, some code commented, dealing with plotting vs contamination 
+  - note, some code commented, dealing with plotting vs contamination
+ 
+## Catalogs we're comparing
+There are two catalogs to consider. These two:
+```
+oldcat = ldac.openObjectFile('/u/ki/dapple/nfs12/cosmos/cosmos.cat')
+newcat = ldac.openObjectFile('/u/ki/dapple/nfs12/cosmos/ultravista_cosmos/newphotcat/cosmos.matched.cat')
+```
+
+The newer one has been id-matched to the first one. It should be the case that the new catalog is simply a clone of the old one, but with more accurate photo-z's. However they are selected differently (old one is I-band selected and the new one is K-band selected), so that's not exactly the case, though it seems to be a pretty good approximation.
+
+> I am still a bit confused on which cosmos-BPZ output is being used. I believe (95% confident) that it's the old version of BPZ run on the old cosmos catalog. This is fine, since the magnitudes haven't changed (hence our BPZ photo-z's shouldn't have changed), the only thing that's changed in the new COSMOS catalog are the redshifts. I will re-verify that the magnitudes don't change.
+>
+> It's notable that the new catalog has been selected differently (based on K-band, instead of I-band), hence it's possible that there may be some changes in the overall galaxy population, but the vast majority of the detections can be found in both, so we don't expect significant changes.
+>
+> No matter what the case, there will be more work to do on the step that comes before the COSMOS Mass Bias stuff, because I (adam) have to run the new version of BPZ on several different filter combinations to get the Mass Bias/Scatter for all of the filter-combinations that will enter into the next fgas project. And it will have to be run on all the different clusters, not just the 27 clusters from the wtg project that have 5-filters and have been completed. But, for now, let's start with these 27 clusters and the filter combination UGRIZ.
 
 ## Where do these notes come from?
 So, I've constructed these from stepping through Doug's notes. Mine should be more detailed and more useful, but in the event that I've messed something up, one should refer back to these notes and/or email Adam, and he will email Doug if more info is needed.
