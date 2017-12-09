@@ -28,10 +28,10 @@ The master/driver script that runs all of these steps in succession is `cosmos_m
 ### Step 1 of 5
 Step 1 can hardly be called a step. It's preliminary setup stuff that's got to be done. This step simply involves openning up `adam_cosmos_options.py` and setting which options you're going to use. There are four main things to consider:
 
-1.) cat_switch: which catalog you're going to pull from for the true redshifts.
-2.) filterset: which filter combination (`UGRIZ` or `BVRIZ`) you're going to run on.
-3.) datadir: where you want to send the output you're going to generate
-4.) zchoice_switch: this will determine if single point zp_best (`zchoice_switch="point"`) or drawing a random sample from the p(z) dist'n (`zchoice_switch="dist"`). The `dist` choice is only an option for `newcat_matched` at this point.
+1. cat_switch: which catalog you're going to pull from for the true redshifts.
+2. filterset: which filter combination (`UGRIZ` or `BVRIZ`) you're going to run on.
+3. datadir: where you want to send the output you're going to generate
+4. zchoice_switch: this will determine if single point zp_best (`zchoice_switch="point"`) or drawing a random sample from the p(z) dist'n (`zchoice_switch="dist"`). The `dist` choice is only an option for `newcat_matched` at this point.
 
 The way it works is that you first set your run-parameters in `adam_cosmos_options.py`, then running `./adam_cosmos_options.py` writes out the needed variables to `cosmos_mass_bias.ini`. Instead of passing in all needed info as command line inputs, instead you can pull values from `adam_cosmos_options.py` for use in a python script, or pull them from `cosmos_mass_bias.ini` in a shell script. For example:
 
