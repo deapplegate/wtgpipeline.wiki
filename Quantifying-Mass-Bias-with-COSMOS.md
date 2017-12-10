@@ -57,16 +57,13 @@ Step 2 involves selecting source files to draw from (BPZ output files that have 
 3. `simcl_scatter_sim_driver.py` runs `scatter_sims.createPrecutSimFiles` which then assigns a shear value to the randomly selected fields using `cosmos_sim.createCutoutSuite` based upon the assumption of an NFW profile of the redshifts and masses you provide the function as inputs. This, in effect, is "lensing" the blank field by assigning a shear to the galaxies in the master catalog based on how it would look had it been lensed by a cluster of mass M at redshift z.
 
 How are the mass M and redshift z chosen? Well, we're looping over real-observed-clusters (as opposed to ideal fake clusters well spaced-out in z and M). This is necessary because you can only replicate certain cuts (e.g. Red Sequence cuts) if you base your measurements and plots of bias/scatter upon real clusters we had observed. Anyway, that's why I've used the shorthand *realsimcls* (real simulated clusters), as opposed to *idealsimcls* (idealized simulated clusters).
-
-
-
-INPUT:
-* from bpzfile: `/u/ki/dapple/nfs12/cosmos/ultravista_cosmos/newphotcat/cosmos.matched.zp.cat`
-* and reconfile :`'/u/ki/dapple/nfs12/cosmos/simulations/clusters_2012-05-17/%s/bpz.cat' % (cluster)`
-* and looping over clusters in `~/wtgpipeline/simclusterlist`
-OUTPUT:
-* makes `/nfs/slac/g/ki/ki18/anja/SUBARU/cosmos/simcl_start_with_dougs/%s.%s.%s.master_%d.cat' % ( cluster, filter, image, i)` using `cs.bootstrapField`
-* makes `/nfs/slac/g/ki/ki18/anja/SUBARU/cosmos/simcl_start_with_dougs/cutout_z_drawn_z=%1.2f_mass=%2.2f_%d.cat and cutout_z_drawn_z=%1.2f_mass=%2.2f_%d.momento` using `cs.createCutoutSuite`
+    * INPUT to `scatter_sims.createPrecutSimFiles`:
+      * from bpzfile: `/u/ki/dapple/nfs12/cosmos/ultravista_cosmos/newphotcat/cosmos.matched.zp.cat`
+      * and reconfile :`'/u/ki/dapple/nfs12/cosmos/simulations/clusters_2012-05-17/%s/bpz.cat' % (cluster)`
+      * and looping over clusters in `~/wtgpipeline/simclusterlist`
+    * OUTPUT from `scatter_sims.createPrecutSimFiles`:
+      * makes `/nfs/slac/g/ki/ki18/anja/SUBARU/cosmos/simcl_start_with_dougs/%s.%s.%s.master_%d.cat' % ( cluster, filter, image, i)` using `cs.bootstrapField`
+      * makes `/nfs/slac/g/ki/ki18/anja/SUBARU/cosmos/simcl_start_with_dougs/cutout_z_drawn_z=%1.2f_mass=%2.2f_%d.cat and cutout_z_drawn_z=%1.2f_mass=%2.2f_%d.momento` using `cs.createCutoutSuite`
 
 > Optional part 2b introduces contamination to see it's effect. It was determined that this had a small effect in the first phase of WtG, but it's something that will have to be checked again eventually (see figure 8 of wtg paper #1).
 > 
