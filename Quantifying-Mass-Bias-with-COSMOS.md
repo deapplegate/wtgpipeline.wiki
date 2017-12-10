@@ -55,8 +55,6 @@ Step 2 involves selecting source files to draw from (BPZ output files that have 
 3. Then for each cluster in the loop, `scatter_sims.createPrecutSimFiles` generates some random fields (referred to as "master fields") from the `bpz` cat from step 2 using `cosmos_sim.bootstrapField`. `cosmos_sim.bootstrapField` draws with replacement from cosmos catalog and placing galaxies randomly in (x,y). It's used to generate high S/N sims. These will be "lensed" in the next step.
 > Note that there is an alternative to `cosmos_sim.bootstrapField` for generating the "master fields". `cosmos_sim.extractField` extracts objects directly from bpz catalog w/ respect to position, from a random center position using periodic boundary conditions. Doug explains that this "cuts out Suprimecam sized fields from COSMOS, preserving density and spacial distributions", whereas `cosmos_sim.bootstrapField` "draws with replacement from cosmos catalog and places galaxies randomly in (x,y). Use to generate high S/N sims." So, for if preserving density and spacial distributions is important, we might want to try this. For a wrapper around this alternative method, see `prep_cosmos_run.createMasterFields`.
 4. `simcl_scatter_sim_driver.py` runs `scatter_sims.createPrecutSimFiles` which then assigns a shear value to the randomly selected fields using `cosmos_sim.createCutoutSuite` based upon the assumption of an NFW profile of the redshifts and masses you provide the function as inputs. This, in effect, is "lensing" the blank field by assigning a shear to the galaxies in the "master" catalog based on how it would look had it been lensed by a cluster of mass M at redshift z.
-
-     * How are M and z chosen? 
     * > Note that the masses of the realsimcls are obtained using `anjamasses = cm.readAnjaMasses(dir='/u/ki/dapple/subaru/doug/publication/ccmass_2012-07-31')`, which may or may not be right.
     * INPUT to `scatter_sims.createPrecutSimFiles`:
       * from bpzfile: `/u/ki/dapple/nfs12/cosmos/ultravista_cosmos/newphotcat/cosmos.matched.zp.cat`
@@ -78,20 +76,20 @@ Then in step 3 we measure the mass of the simulations we've generated.
 2. `photorunner.sh` feeds the submission scripts to batch queue. If any of the jobs fail (which seldom happens) you'll have to re-run the `submit_mlsims.sh`/`photorunner.sh` combination until all jobs run successfully. This is not difficult since `submit_mlsims.sh` is setup to only repeat things that failed (it's smart!).
     * INPUT to `maxlike_simdriver.py` is the output from `createPrecutSimFiles`
     * OUTPUT: makes the directories `/nfs/slac/g/ki/ki18/anja/SUBARU/cosmos/simcl_CATnewcat_matched-Zpoint/UGRIZ/${cluster}/nocontam/maxlike/` with files like:
-	* cutout_z_drawn_z=0.58_mass=12.32_0.out: nfwfit output
-	* cutout_z_drawn_z=0.58_mass=12.32_0.out.mass15mpc.mass.pkl: nfwfit output in pickle file
-	* cutout_z_drawn_z=0.58_mass=12.32_0.out.mass15mpc.mass.summary.txt: very bried p(z) mass-stats summary including mean stddev Q2.5 Q25 Q50 Q75 Q97.5 HPD68 HPD95 MaxLike
-	* cutout_z_drawn_z=0.58_mass=12.32_0.out.mass15mpc.mass.summary.pkl: same, but in pickle file
-	* cutout_z_drawn_z=0.58_mass=12.32_0.log: batch submission log
-	* cutout_z_drawn_z=0.58_mass=12.32_0.out.log: batch submission log
+        * `cutout_z_drawn_z=0.58_mass=12.32_0.out`: nfwfit output
+        * `cutout_z_drawn_z=0.58_mass=12.32_0.out.mass15mpc.mass.pkl`: nfwfit output in pickle file
+        * `cutout_z_drawn_z=0.58_mass=12.32_0.out.mass15mpc.mass.summary.txt`: very bried p(z) mass-stats summary including mean stddev Q2.5 Q25 Q50 Q75 Q97.5 HPD68 HPD95 MaxLike
+        * `cutout_z_drawn_z=0.58_mass=12.32_0.out.mass15mpc.mass.summary.pkl`: same, but in pickle file
+        * `cutout_z_drawn_z=0.58_mass=12.32_0.log`: batch submission log
+        * `cutout_z_drawn_z=0.58_mass=12.32_0.out.log`: batch submission log
 
 
 #### Step 4 of 5: Summarize Sim Mass Measurement Results
 
 1. `preprocess_cosmos_sims.py` runs after nfwfit on sim cats. Doug says it "Converts pdf scan of likelihood to samples". I think that means that it extracts the needed statistics from the mass measurement output.
     * OUTPUT: makes more stuff in simcl_CATnewcat_matched-Zpoint/UGRIZ/${cluster}/nocontam/maxlike/, like:
-	* cutout_z_drawn_z=0.58_mass=12.32_0.pkl
-	* cutout_z_drawn_z=0.58_mass=12.32_0.out2
+       * `cutout_z_drawn_z=0.58_mass=12.32_0.pkl`
+       * `cutout_z_drawn_z=0.58_mass=12.32_0.out2`
 
 #### Step 5 of 5: Calculate and Plot Mass Bias/Scatter
 This makes the plots. The master script is `adam_make_cosmos_sims_finalplots.py`.
