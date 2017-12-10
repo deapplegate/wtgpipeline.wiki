@@ -121,8 +121,8 @@ createPrecutSimFiles
 `maxlike_simdriver.py` at a detailed level:
 <a data-flickr-embed="true"  href="https://www.flickr.com/photos/128135059@N06/24105317957/in/album-72157661471148107/" title="pycallgraph_maxlike_simdriver_better6"><img src="https://farm5.staticflickr.com/4565/24105317957_76f946ccf7_b.jpg" width="1024" height="435" alt="pycallgraph_maxlike_simdriver_better6"></a><script async src="//embedr.flickr.com/assets/client-code.js" charset="utf-8"></script>
 
-`preprocess_cosmos_sims.py`'s main function
-<a data-flickr-embed="true"  href="https://www.flickr.com/photos/128135059@N06/38933664612/in/album-72157661471148107/" title="pycallgraph_preprocess_cosmos_sims"><img src="https://farm5.staticflickr.com/4636/38933664612_0178655cfb_b.jpg" width="1024" height="228" alt="pycallgraph_preprocess_cosmos_sims"></a><script async src="//embedr.flickr.com/assets/client-code.js" charset="utf-8"></script>
+`preprocess_cosmos_sims.py`'s main function `processFile`
+<a data-flickr-embed="true"  href="https://www.flickr.com/photos/128135059@N06/38933664612/in/album-72157661471148107/" title="pycallgraph_preprocess_cosmos_sims"><img src="https://farm5.staticflickr.com/4636/38933664612_0178655cfb_b.jpg" width="1024" height="228" alt="pycallgraph_preprocess_cosmos_sims"></a>
  
 ## Catalogs we're comparing
 There are two catalogs to consider. These two:
