@@ -104,6 +104,12 @@ This makes the plots. The master script is `adam_make_cosmos_sims_finalplots.py`
 > 
 > makebiasplot.py: takes output from nfwfits and creates a pretty plot of the results.
 > 
+
+## Code visualizations using pycallgraph
+
+So, many of these scripts call other scripts, which call other scripts, etc. And it gets tough to find what you're looking for (e.g. where is a cut implemented, where does a file get saved, etc.) when it's 5-modules deep, so I made these maps using `pycallgraph` which help to see which modules call each other and stuff. I'll put them in here, but you'll likely have to open them up and zoom in a lot in order to read them.
+
+![process_cosmos_sims.py](https://flic.kr/p/22jrd4w)
  
 ## Catalogs we're comparing
 There are two catalogs to consider. These two:
