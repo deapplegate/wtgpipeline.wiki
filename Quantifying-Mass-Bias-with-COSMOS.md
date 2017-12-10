@@ -1,6 +1,6 @@
 We make mock clusters (sometimes confusingly referred to as "simulated clusters", or simply "sims") from the COSMOS catalog to calculate the impact that different selection cuts have on the bias and scatter of our WL mass measurements. This is a roadmap for doing that with the wtgpipeline.
 
-This webpage assumes that you've already run BPZ on the COSMOS30 catalog, for the collection of filters you're interested in calibrating, and have BPZ format photo-z files ready to go. If you haven't yet done that, see these links for [instructions on how to run BPZ on the COSMOS field](https://github.com/deapplegate/wtgpipeline/wiki/BPZ-and-the-COSMOS-field) or, if that's too specific there is a more general introduction on [how to run BPZ within the wtgpipeline].(https://github.com/deapplegate/wtgpipeline/wiki/Photometric-Redshifts-with-BPZ)
+This webpage assumes that you've already run BPZ on the COSMOS30 catalog, for the collection of filters you're interested in calibrating, and have BPZ format photo-z files ready to go. If you haven't yet done that, see these links for [instructions on how to run BPZ on the COSMOS field](https://github.com/deapplegate/wtgpipeline/wiki/BPZ-and-the-COSMOS-field) or, if that's too specific there is a more general introduction on [how to run BPZ within the wtgpipeline](https://github.com/deapplegate/wtgpipeline/wiki/Photometric-Redshifts-with-BPZ).
 
 Note that whenever there is quoted text
 > like this
