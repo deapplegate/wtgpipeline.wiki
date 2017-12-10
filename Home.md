@@ -79,6 +79,8 @@ check the output plots in /nfs/slac/g/ki/ki18/anja/SUBARU/${cluster}/${filter}/S
 
 Once lensing measurements have been completed, there are other important steps like [Quantifying the Mass Bias with COSMOS](https://github.com/deapplegate/wtgpipeline/wiki/Quantifying-Mass-Bias-with-COSMOS)
 
+Other pages might be helpful to understand what's going on in the code. E.g. https://github.com/deapplegate/wtgpipeline/wiki/Code-Comment-Syntax
+
 ***
 
 If there are problems, or questions about which versions of certain scripts to use, or why something isn't working, then there are two other places to look for answers for collaborators with access to the computers at SLAC:
