@@ -109,7 +109,20 @@ This makes the plots. The master script is `adam_make_cosmos_sims_finalplots.py`
 
 So, many of these scripts call other scripts, which call other scripts, etc. And it gets tough to find what you're looking for (e.g. where is a cut implemented, where does a file get saved, etc.) when it's 5-modules deep, so I made these maps using `pycallgraph` which help to see which modules call each other and stuff. I'll put them in here, but you'll likely have to open them up and zoom in a lot in order to read them.
 
-![process_cosmos_sims.py](https://flic.kr/p/22jrd4w)
+prepSourceFiles
+<a data-flickr-embed="true"  href="https://www.flickr.com/photos/128135059@N06/38933664412/in/album-72157661471148107/" title="pycallgraph_prepSourceFiles"><img src="https://farm5.staticflickr.com/4547/38933664412_6ae4327c3e_b.jpg" width="1024" height="801" alt="pycallgraph_prepSourceFiles"></a><script async src="//embedr.flickr.com/assets/client-code.js" charset="utf-8"></script>
+
+createPrecutSimFiles
+<a data-flickr-embed="true"  href="https://www.flickr.com/photos/128135059@N06/25098978308/in/album-72157661471148107/" title="pycallgraph_ss_createPrecutSimFiles"><img src="https://farm5.staticflickr.com/4551/25098978308_2cd9218c39_b.jpg" width="1024" height="996" alt="pycallgraph_ss_createPrecutSimFiles"></a><script async src="//embedr.flickr.com/assets/client-code.js" charset="utf-8"></script>
+
+`maxlike_simdriver.py` has this main scope:
+<a data-flickr-embed="true"  href="https://www.flickr.com/photos/128135059@N06/38083798405/in/album-72157661471148107/" title="pycallgraph_maxlike_simdriver3"><img src="https://farm5.staticflickr.com/4554/38083798405_3bb68641ec_b.jpg" width="1024" height="260" alt="pycallgraph_maxlike_simdriver3"></a><script async src="//embedr.flickr.com/assets/client-code.js" charset="utf-8"></script>
+
+`maxlike_simdriver.py` at a detailed level:
+<a data-flickr-embed="true"  href="https://www.flickr.com/photos/128135059@N06/24105317957/in/album-72157661471148107/" title="pycallgraph_maxlike_simdriver_better6"><img src="https://farm5.staticflickr.com/4565/24105317957_76f946ccf7_b.jpg" width="1024" height="435" alt="pycallgraph_maxlike_simdriver_better6"></a><script async src="//embedr.flickr.com/assets/client-code.js" charset="utf-8"></script>
+
+`preprocess_cosmos_sims.py`'s main function
+<a data-flickr-embed="true"  href="https://www.flickr.com/photos/128135059@N06/38933664612/in/album-72157661471148107/" title="pycallgraph_preprocess_cosmos_sims"><img src="https://farm5.staticflickr.com/4636/38933664612_0178655cfb_b.jpg" width="1024" height="228" alt="pycallgraph_preprocess_cosmos_sims"></a><script async src="//embedr.flickr.com/assets/client-code.js" charset="utf-8"></script>
  
 ## Catalogs we're comparing
 There are two catalogs to consider. These two:
