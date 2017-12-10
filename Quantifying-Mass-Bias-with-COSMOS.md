@@ -7,6 +7,8 @@ Note that whenever there is quoted text
 
 That means it's referring to something that's either not entirely clear to me, not entirely necessary, or referencing something that's yet-to-be-completed.
 
+Also, make sure you see here for [my comment syntax](https://github.com/deapplegate/wtgpipeline/wiki/Code-Comment-Syntax)
+
 ## Setup stuff
 
 #### Python Packages Needed:
