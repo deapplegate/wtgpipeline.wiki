@@ -87,7 +87,7 @@ Then in step 3 we measure the mass of the simulations we've generated.
 #### Step 4 of 5: Summarize Sim Mass Measurement Results
 
 1. `preprocess_cosmos_sims.py` runs after nfwfit on sim cats. Doug says it "Converts pdf scan of likelihood to samples". I think that means that it extracts the needed statistics from the mass measurement output.
-    * OUTPUT: makes more stuff in simcl_CATnewcat_matched-Zpoint/UGRIZ/${cluster}/nocontam/maxlike/, like:
+    * OUTPUT: makes more stuff in `simcl_CATnewcat_matched-Zpoint/UGRIZ/${cluster}/nocontam/maxlike/`, like:
        * `cutout_z_drawn_z=0.58_mass=12.32_0.pkl`
        * `cutout_z_drawn_z=0.58_mass=12.32_0.out2`
 
