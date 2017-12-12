@@ -4,6 +4,16 @@ For how to run BPZ in wtgpipeline in general, see [Photometric Redshifts with BP
 
 For how to utilize COSMOS data to get a Mass Bias catalog, see [Quantifying Mass Bias with COSMOS](https://github.com/deapplegate/wtgpipeline/wiki/Quantifying-Mass-Bias-with-COSMOS).
 
+NOTE: We'll need to look at ugrizY, ugriz, BVRIZ, and BVRI. For one of our clusters we've got only 4 bands (BVRI) and we'd like to get a p(z) mass out of it if possible.
+
+## Cosmos catalog details
+
+Note that keys of the name 'rp', 'ip', and 'zp' denote the Subaru filters r, i, and z. The 'p' indicates "plus", because they are the 'W-S-R+', 'W-S-I+', and 'W-S-Z+' filters.
+
+* 'zp' denotes data taken on Subaru with the 'W-S-Z+' filter in 2008 or earlier (when it had blue-sensitive ccds)
+
+* 'zpp' denotes data taken on Subaru with the 'W-S-Z+' filter after 2008 when the red-sensitive ccds were put on the camera
+
 ## Status as of 10/24/2017
 
 script that runs bpz on COSMOS is up and running! See run_bpz_on_cosmos.py
@@ -85,5 +95,3 @@ Have to figure out how to match up remaining filters:
 * There is an HSC Y-band, but is it in the `matched.cosmos.cat` file we're currently using? The ultravista Y-band probably isn't comparable to the DECam Y-band, but it's worth looking into anyway. This relationship can be explored by once Lucie processes the DECam-imaged COSMOS field.
 * The CFHT u-band is comparable to the DECam u-band.
 * is 'i_c' the CFHT i-band? (maybe it's the W-C-IC tophat filter?)
-
-(NOTE: We'll need to look at ugrizY, ugriz, BVRIZ, and BVRI. For one of our clusters we've got only 4 bands (BVRI) and we'd like to get a p(z) mass out of it if possible.)
