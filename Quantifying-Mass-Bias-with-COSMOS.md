@@ -2,6 +2,8 @@ We make mock clusters (sometimes confusingly referred to as "simulated clusters"
 
 This webpage assumes that you've already run BPZ on the COSMOS30 catalog, for the collection of filters you're interested in calibrating, and have BPZ format photo-z files ready to go. If you haven't yet done that, see these links for [instructions on how to run BPZ on the COSMOS field](https://github.com/deapplegate/wtgpipeline/wiki/BPZ-and-the-COSMOS-field) or, if that's too specific there is a more general introduction on [how to run BPZ within the wtgpipeline](https://github.com/deapplegate/wtgpipeline/wiki/Photometric-Redshifts-with-BPZ).
 
+The filter combinations of interest for us are BVRIZ, UGRIZ, and BVRI (since one cluster has cloudy Z-band data).
+
 Note that whenever there is quoted text
 > like this
 
