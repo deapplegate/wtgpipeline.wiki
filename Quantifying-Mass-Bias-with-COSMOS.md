@@ -1,3 +1,15 @@
+# DONT FORGET ABOUT THIS, WE'RE FIXING THE POINTMASS STUFF
+Ricardo and I have to talk with Anja and investigate the scripts in pointmass_potential.log, especially the first three.
+
+These three invoke the strategy defined in part 7.3 of WtG paper III
+1. newmanstyle_batchrunner.py
+2. bootstrap_masses.py
+3. scatter_sims_plots.py
+
+Files containing pointmass-like information have been created by Doug in the past, see for example: 
+`/u/ki/dapple/nfs12/cosmos/simulations/clusters_2012-05-17/MACS2228+20/contam0p10/newman/BVRIZ`
+
+## Quantifying Mass Bias (actual start)
 We make mock clusters (sometimes confusingly referred to as "simulated clusters", or simply "sims") from the COSMOS catalog to calculate the impact that different selection cuts have on the bias and scatter of our WL mass measurements. This is a roadmap for doing that with the wtgpipeline.
 
 This webpage assumes that you've already run BPZ on the COSMOS30 catalog, for the collection of filters you're interested in calibrating, and have BPZ format photo-z files ready to go. If you haven't yet done that, see these links for [instructions on how to run BPZ on the COSMOS field](https://github.com/deapplegate/wtgpipeline/wiki/BPZ-and-the-COSMOS-field) or, if that's too specific there is a more general introduction on [how to run BPZ within the wtgpipeline](https://github.com/deapplegate/wtgpipeline/wiki/Photometric-Redshifts-with-BPZ).
