@@ -9,6 +9,14 @@ These three invoke the strategy defined in part 7.3 of WtG paper III
 Files containing pointmass-like information have been created by Doug in the past, see for example: 
 `/u/ki/dapple/nfs12/cosmos/simulations/clusters_2012-05-17/MACS2228+20/contam0p10/newman/BVRIZ`
 
+In that folder there are log files, like:
+/u/ki/dapple/nfs12/cosmos/simulations/clusters_2012-05-17/MACS2228+20/contam0p10/newman/BVRIZ/cutout_z=0.41_mass=11.41_20.log
+
+These detail how Doug ran the point estimate code: 
+./newmanstyle_batchrunner.py /u/ki/dapple/nfs12/cosmos/simulations/clusters_2012-05-17/MACS2228+20/contam0p10/cutout_z=0.41_mass=11.41_20.cat /u/ki/dapple/nfs12/cosmos/simulations/clusters_2012-05-17/BVRIZ.rawbpz.cat /u/ki/dapple/nfs12/cosmos/simulations/clusters_2012-05-17/BVRIZ.pdz.cat 2000 0.05 0.02 /u/ki/dapple/nfs12/cosmos/simulations/clusters_2012-05-17/MACS2228+20/contam0p10/newman/BVRIZ/cutout_z=0.41_mass=11.41_20.out
+
+
+
 ## Quantifying Mass Bias (actual start)
 We make mock clusters (sometimes confusingly referred to as "simulated clusters", or simply "sims") from the COSMOS catalog to calculate the impact that different selection cuts have on the bias and scatter of our WL mass measurements. This is a roadmap for doing that with the wtgpipeline.
 
