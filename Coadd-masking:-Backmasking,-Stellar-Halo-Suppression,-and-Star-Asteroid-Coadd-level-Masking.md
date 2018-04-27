@@ -1,4 +1,7 @@
-Once the coadds are made, there is a 2nd-round of masking which takes place on the lensing-band only (or at least, as long as the lensing band is the same as the detection band this is the case). This comes in three parts: Backmasking, Stellar Halo Suppression, and Star/Asteroid Coadd-level Masking. The Backmasking uses coadd-level information to make chip-level masks/regions. The Stellar rings (only if bright stars are present) subtracts the halo signature around bright stars and where the brightest part of the rings are seen, a mask is placed. Lastly, after re-making the coadds with the backmasking/autosuppresion finished, the asteroids and bright stars are masked from the final coadds.
+Once the coadds are made, there is a 2nd-round of masking which takes place on the lensing-band only (or at least, as long as the lensing band is the same as the detection band this is the case). This comes in three parts: Backmasking, Stellar Halo Suppression, and Asteroid Coadd-level Masking. The Backmasking uses coadd-level information to make chip-level masks/regions. The Stellar rings (only if bright stars are present) subtracts the halo signature around bright stars and where the brightest part of the rings are seen, a mask is placed. Lastly, after re-making the coadds with the backmasking/autosuppresion finished, the asteroids are masked from the final coadds.
+
+In addition to that, there are two types of coadd-masks applied to all bands, not just the lensing band. The star masking and the edge masking.
+
 
 ## Backmasking
 Backmasking is when you make masks in coadds, but place regions in individual chips (i.e. `SUPA*_[0-9].reg` files) so regions are placed on individual chip exposures with `backmask.py`. Backmasking steps are as follows (see Evernote for more info, including examples of things to look for when masking):
@@ -82,7 +85,7 @@ others:
 Note: Remember to back up all region files! backup_rings.sh will do that ... and give you a clue about the directory structure.
 
 ## Re-make masked coadds
-Finish all of the backmasking/autosuppression, then apply all of the regions to the final coadds and remake the coadds using `adam_reg2weights-maybe_coadd_catchup.sh`. First `vim adam_reg2weights-maybe_coadd_catchup.sh` and make sure you've commented out any of the stuff you don't want to do, then run it:
+Finish all of the backmasking/autosuppression, then apply all of the regions to the final coadds and remake the coadds using `adam_reg2weights_filter.sh` or `adam_reg2weights-maybe_coadd_catchup.sh`. First `vim adam_reg2weights-maybe_coadd_catchup.sh` and make sure you've commented out any of the stuff you don't want to do, then run it:
 `./adam_reg2weights-maybe_coadd_catchup.sh ${cluster} "W-C-RC_2010-11-04" > OUT-backmask_catchup.log 2>&1`
 
 ## star and asteroid coadd-level masking
@@ -93,3 +96,12 @@ Once all the backmasking/autosuppression is done and the coadds are re-made, the
 3. then apply the masks to coadd.flag.fits: `./mask_coadd.sh ${cluster} W-C-RC coadd.stars.reg 2>&1 | tee -a OUT-mask_coadd.stars.log `
 4. make asteroid masks by opening ds9 in such a way that the asteroids jump out in red: `ds9 -zscale -rgb -red ${SUBARUDIR}/${cluster}/${filter}/SCIENCE/coadd_${cluster}_good/coadd.fits -green ${SUBARUDIR}/${cluster}/${filter}/SCIENCE/coadd_${cluster}_all/coadd.fits -blue ${SUBARUDIR}/${cluster}/${filter}/SCIENCE/coadd_${cluster}_all/coadd.fits -regions load ${SUBARUDIR}/${cluster}/masks/coadd.asteroids.reg &`
 5. then apply the masks to coadd.flag.fits: `./mask_coadd.sh ${cluster} W-C-RC coadd.asteroids.reg gabodsid1554 2>&1 | tee -a OUT-mask_coadd.asteroids.log`
+
+## star masking for all bands
+1. make coadd.stars.reg: `./mask_coadd.sh ${cluster} W-C-RC`
+2. then fix it in ds9: `ds9 -cmap bb -zscale ${SUBARUDIR}/${cluster}/${filter}/SCIENCE/coadd_${cluster}_all/coadd.fits -regions load ${SUBARUDIR}/${cluster}/masks/coadd.stars.reg &`
+3. then apply the masks to coadd.flag.fits: `./mask_coadd.sh ${cluster} W-C-RC coadd.stars.reg 2>&1 | tee -a OUT-mask_coadd.stars.log `
+
+## edge masking for all bands
+1. copy over a template/previous mask and adjust it: `cp ~/wtgpipeline/coadd_W-J-V_Zw2089_good.edgemask.reg ${SUBARUDIR}/${cluster}/masks/coadd_${filter}_${cluster}_all.edgemask.reg`
+2. then fix it in ds9: `ds9 -cmap bb -zscale ${SUBARUDIR}/${cluster}/${filter}/SCIENCE/coadd_${cluster}_all/coadd.fits -regions load ${SUBARUDIR}/${cluster}/masks/coadd_${filter}_${cluster}_all.edgemask.reg &`
