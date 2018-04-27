@@ -5,6 +5,9 @@ In addition to that, there are two types of coadd-masks applied to all bands, no
 In total we have
 backmasking autosuppression star asteroid edgemask
 
+Then there is also the standard masking, which looks something like this:
+./maskImages.pl -r /gpfs/slac/kipac/fs1/u/awright/SUBARU/Zw2089/W-J-V/SCIENCE/reg/ -l toMask_Zw2089.log -d /gpfs/slac/kipac/fs1/u/awright/SUBARU/Zw2089/W-J-V/SCIENCE_weighted/ SUP
+
 ## Backmasking
 Backmasking is when you make masks in coadds, but place regions in individual chips (i.e. `SUPA*_[0-9].reg` files) so regions are placed on individual chip exposures with `backmask.py`. Backmasking steps are as follows (see Evernote for more info, including examples of things to look for when masking):
 
