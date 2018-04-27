@@ -2,6 +2,8 @@ Once the coadds are made, there is a 2nd-round of masking which takes place on t
 
 In addition to that, there are two types of coadd-masks applied to all bands, not just the lensing band. The star masking and the edge masking.
 
+In total we have
+backmasking autosuppression star asteroid edgemask
 
 ## Backmasking
 Backmasking is when you make masks in coadds, but place regions in individual chips (i.e. `SUPA*_[0-9].reg` files) so regions are placed on individual chip exposures with `backmask.py`. Backmasking steps are as follows (see Evernote for more info, including examples of things to look for when masking):
