@@ -31,7 +31,7 @@ It can be run by first introducing some of the needed variables with <code>bpz.i
 
 BPZ does fit photo ZPs by default even if you don't pass in spectra. It's just based on a simple ratio (best-fit model flux)/(measured flux). It prints the ZPs it fits along with the output under the name "dmag", but these are not a free-parameter in the code or anything like that, really more of a sanity-check.
 
-If you want to pass in spectroscopic redshifts, I'm pretty sure you just have to put a "Z_S" column (or something like that) into the input catalog and the .columns file, then set `-ONLY_TYPE yes`. BPZ webpage explains this as:
+If you want to pass in spectroscopic redshifts, I'm pretty sure you just have to put a `Z_S` column (or something like that) into the input catalog and the .columns file, then set `-ONLY_TYPE yes`. BPZ webpage explains this as:
 
 > By setting `-ONLY_TYPE yes`, BPZ will use the known spec-z, fitting only for the SED type
 
