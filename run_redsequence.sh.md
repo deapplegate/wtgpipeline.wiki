@@ -15,5 +15,8 @@ cat /nfs/slac/g/ki/ki05/anja/SUBARU/MACS1115+01/LENSING_W-J-V_W-J-V_aper/good/re
 xv /nfs/slac/g/ki/ki05/anja/SUBARU/MACS1115+01/LENSING_W-J-V_W-J-V_aper/good/cmd_[1-2].png &
 ```
 
+### How good is good enough?
+
+
 ### red sequence fit params
 Need refit (`-R`) option in order to implement new cut
