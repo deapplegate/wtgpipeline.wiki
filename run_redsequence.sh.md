@@ -1,0 +1,19 @@
+## Red-Sequence Finder
+`run_redsequence.sh` is our red-sequence finder that needs some by-hand tweaking most of the time. There are several different input options which you can use to fine-tune the cut parameters/mags used/regions of image/etc. to get the best fit. Use `run_redsequence.sh` after `prep_lensing.sh` and before `numdens_profile.sh`!
+
+Settings are saved in this file: `${LENSDIR}/redseq_all.params`
+
+Best starting point to determine which colors `run_redsequence.sh` should use to fit the red sequence is by comparing with other clusters of a similar redshift (default is B-V vs. R and B-R vs. R). Note that B-V turns out to be a pretty reliable color. e.g. for cluster of z=.35:, `grep "\.3[4-6]" clusters.redshifts` shows three comparables:
+```
+MACS1115+01 0.354792
+MACS1532+30 0.362625
+MACS1931-26 0.352297
+```
+So you can see what params were used and how the fit looked by opening:
+```
+cat /nfs/slac/g/ki/ki05/anja/SUBARU/MACS1115+01/LENSING_W-J-V_W-J-V_aper/good/redseq_all.params
+xv /nfs/slac/g/ki/ki05/anja/SUBARU/MACS1115+01/LENSING_W-J-V_W-J-V_aper/good/cmd_[1-2].png &
+```
+
+### red sequence fit params
+Need refit (`-R`) option in order to implement new cut
