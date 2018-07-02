@@ -20,6 +20,10 @@ Here is an `run_redsequence.sh` example (of MACS1115+01 at z=0.355), which was h
 Left-side: Slope is off by a bit, fix this. Right-side: this looks pretty good!
 <a data-flickr-embed="true"  href="https://www.flickr.com/photos/128135059@N06/42443220194/in/dateposted-public/" title="macs1115_rs"><img src="https://farm1.staticflickr.com/846/42443220194_f9e7ed8f86_z.jpg" width="640" height="361" alt="macs1115_rs">
 
+Here is another example of a fit-range that's pretty good. Anja's response to comparing between these two different cuts (23.0 cut on the left and 23.5 cut on the right), was to say "they both look good - I'd go with the 23.5 cut."
+<a data-flickr-embed="true"  href="https://www.flickr.com/photos/128135059@N06/43111801302/in/dateposted-public/" title="cmd2_right23.5cut-left23cut"><img src="https://farm2.staticflickr.com/1768/43111801302_19ec254bb6_z.jpg" width="640" height="340" alt="cmd2_right23.5cut-left23cut"></a>
+
+
 ### red sequence fit params
 Need refit (`-R`) option in order to implement new cut.
 
