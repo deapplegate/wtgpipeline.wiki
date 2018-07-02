@@ -16,8 +16,11 @@ xv /nfs/slac/g/ki/ki05/anja/SUBARU/MACS1115+01/LENSING_W-J-V_W-J-V_aper/good/cmd
 ```
 
 ### How good is good enough?
-<a data-flickr-embed="true"  href="https://www.flickr.com/photos/128135059@N06/42443220194/in/dateposted-public/" title="macs1115_rs"><img src="https://farm1.staticflickr.com/846/42443220194_f9e7ed8f86_z.jpg" width="640" height="361" alt="macs1115_rs"></a><script async src="//embedr.flickr.com/assets/client-code.js" charset="utf-8"></script>
-
+Here is an `run_redsequence.sh` example (of MACS1115+01 at z=0.355), which was half-good on the first try.
+Left-side: Slope is off by a bit, fix this. Right-side: this looks pretty good!
+<a data-flickr-embed="true"  href="https://www.flickr.com/photos/128135059@N06/42443220194/in/dateposted-public/" title="macs1115_rs"><img src="https://farm1.staticflickr.com/846/42443220194_f9e7ed8f86_z.jpg" width="640" height="361" alt="macs1115_rs">
 
 ### red sequence fit params
-Need refit (`-R`) option in order to implement new cut
+Need refit (`-R`) option in order to implement new cut.
+
+You can see `faintcut` chooses the range over which the RS fit takes place (it's the blue bar in the redsequence selection region). Note that this is different from the detection limit (the green bar), which is set by the value of `detectmag`. You don't change `detectmag`, it comes from an outside file written by `prep_lensing.sh`.
