@@ -16,6 +16,7 @@ xv /nfs/slac/g/ki/ki05/anja/SUBARU/MACS1115+01/LENSING_W-J-V_W-J-V_aper/good/cmd
 ```
 
 ### How good is good enough?
+<a data-flickr-embed="true"  href="https://www.flickr.com/photos/128135059@N06/42443220194/in/dateposted-public/" title="macs1115_rs"><img src="https://farm1.staticflickr.com/846/42443220194_f9e7ed8f86_z.jpg" width="640" height="361" alt="macs1115_rs"></a><script async src="//embedr.flickr.com/assets/client-code.js" charset="utf-8"></script>
 
 
 ### red sequence fit params
