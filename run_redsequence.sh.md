@@ -53,3 +53,6 @@ input | name         | description
     a | dwarfcut     | ...doesn't matter...
     R | refit        | Re-run the fit 
     w | draw         | display the plots ( selection histograms, cutplot1, and cutplot2)
+
+Sometimes the radcut needs to be changed from the default 240" (green ring), to something larger like 350" (blue ring), especially if there are masks in the way, or to something smaller like 180" (cyan ring).
+<a data-flickr-embed="true"  href="https://www.flickr.com/photos/128135059@N06/29291450658/in/dateposted-public/" title="Screenshot from 2018-07-02 17-11-55"><img src="https://farm1.staticflickr.com/916/29291450658_9b17d4dd3d_z.jpg" width="640" height="532" alt="Screenshot from 2018-07-02 17-11-55"></a>
