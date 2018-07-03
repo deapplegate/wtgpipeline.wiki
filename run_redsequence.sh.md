@@ -28,3 +28,28 @@ Here is another example of a fit-range that's pretty good. Anja's response to co
 Need refit (`-R`) option in order to implement new cut.
 
 You can see `faintcut` chooses the range over which the RS fit takes place (it's the blue bar in the redsequence selection region). Note that this is different from the detection limit (the green bar), which is set by the value of `detectmag`. You don't change `detectmag`, it comes from an outside file written by `prep_lensing.sh`.
+
+input | name         | description                                                                                                                                                                        
+----- | ------------ | ----------------------------------------------------------------------------------------------------------------
+    c | cluster      | cluster name
+    f | filter       | lensing filter
+    e | lensingext   | lensing coadd type
+    x | xmagshort    | mag to place on x-axis (usually lensing-band, default: xmagshort=${filter})
+    b | blue         | blue-color filter (usually bluemag: W-J-B or W-J-V)
+    g | green        | green-color filter (usually greenmag: W-J-V or W-C-RC)
+    r | red          | red-color filter (usually redmag: W-C-RC or W-C-IC/W-S-I+)
+    m | magcut1      | limiting magnitude applied to xmag in color#1 vs. xmag plot ("cutplot1" for short)
+    n | magcut2      | limiting magnitude applied to xmag in color#2 vs. xmag plot ("cutplot2" for short)
+    d | radcut       | maximum galaxy radius from cluster center in arcsec (default: 240")
+    u | deltared1    | size of RS region in color space (default: 0.15)
+    l | deltablue1   | size of RS region in color space (default: 0.15)
+    v | deltared2    | size of RS region in color space (default: 0.20)
+    k | deltablue2   | size of RS region in color space (default: 0.20)
+    i | brightcut    | brightness limit (i.e. assert that ${detectmag} > ${brightcut}) (default: brightcut=22.0)
+    t | extrs1       | after fit writes to ${LENSDIR}/redseqfit_1, overwrite it with cp ${extrs1} ${LENSDIR}/redseqfit_1
+    s | extrs2       | after fit writes to ${LENSDIR}/redseqfit_2, overwrite it with cp ${extrs2} ${LENSDIR}/redseqfit_2
+    p | prefilt1     | for cutplot1, instead of fitting RS on ${IMAGE}_galaxies.cat, filter that catalog using cuts in ${prefilt1}
+    q | prefilt2     | for cutplot2, instead of fitting RS on ${IMAGE}_galaxies.cat, filter that catalog using cuts in ${prefilt2}
+    a | dwarfcut     | ...doesn't matter...
+    R | refit        | Re-run the fit 
+    w | draw         | display the plots ( selection histograms, cutplot1, and cutplot2)
