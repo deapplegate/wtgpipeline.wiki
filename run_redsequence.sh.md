@@ -30,7 +30,7 @@ Need refit (`-R`) option in order to implement new cut.
 You can see `faintcut` chooses the range over which the RS fit takes place (it's the blue bar in the redsequence selection region). Note that this is different from the detection limit (the green bar), which is set by the value of `detectmag`. You don't change `detectmag`, it comes from an outside file written by `prep_lensing.sh`.
 
 input | name         | description                                                                                                                                                                        
------ | ------------ | ----------------------------------------------------------------------------------------------------------------
+----- | ------------ | -----------------------------------------------------------------------------------------
     c | cluster      | cluster name
     f | filter       | lensing filter
     e | lensingext   | lensing coadd type
