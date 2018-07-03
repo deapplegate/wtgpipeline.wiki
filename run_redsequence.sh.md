@@ -20,9 +20,19 @@ Here is an `run_redsequence.sh` example (of MACS1115+01 at z=0.355), which was h
 Left-side: Slope is off by a bit, fix this. Right-side: this looks pretty good!
 <a data-flickr-embed="true"  href="https://www.flickr.com/photos/128135059@N06/42443220194/in/dateposted-public/" title="macs1115_rs"><img src="https://farm1.staticflickr.com/846/42443220194_f9e7ed8f86_z.jpg" width="640" height="361" alt="macs1115_rs">
 
-Here is another example of a fit-range that's pretty good. Anja's response to comparing between these two different cuts (23.0 cut on the left and 23.5 cut on the right), was to say "they both look good - I'd go with the 23.5 cut."
-<a data-flickr-embed="true"  href="https://www.flickr.com/photos/128135059@N06/43111801302/in/dateposted-public/" title="cmd2_right23.5cut-left23cut"><img src="https://farm2.staticflickr.com/1768/43111801302_19ec254bb6_z.jpg" width="640" height="340" alt="cmd2_right23.5cut-left23cut"></a>
+Improving upon this took widening the radial range, changing the fit-range for the xmag (`magcut1`, or `-m` for short), as well as manually changing from the default `xmag=MAG_APER1-SUBARU-10_3-1-${xmagshort}` to `xmag=MAG_APER1-SUBARU-10_2-1-W-C-RC`, since it's the 10_2 data we're using for lensing. This last change cannot be done on the command line, it's got to be done in the code, search `run_redsequence.sh` for `#adam-Warning#` in order to make this change.
+```
+./run_redsequence.sh -c MACS1115+01 -f W-C-RC -e gabodsid1554 -R -w -d 350 -m 22.75
+```
 
+Here is another example (MACS0416 or MACS1226, I dont remember) of a fit-range that's pretty good.
+```
+./run_redsequence.sh -c ${cluster} -f ${filter} -e good -b W-J-V -g W-C-RC -r W-C-IC -l 0.20 -k 0.1 -m 23.5 -n 23.5 -R -w 2>&1 | tee -a OUT-run_redsequence.good.log
+
+./run_redsequence.sh -c ${cluster} -f ${filter} -e gab4060-rot1 -b W-J-V -g W-C-RC -r W-C-IC -l 0.20 -k 0.1 -m 23.5 -n 23.5 -R -w -t /nfs/slac/g/ki/ki18/anja/SUBARU/${cluster}/LENSING_${filter}_${filter}_aper/good/redseqfit_1 -s /nfs/slac/g/ki/ki18/anja/SUBARU/${cluster}/LENSING_${filter}_${filter}_aper/good/redseqfit_2 2>&1 | tee -a OUT-run_redsequence.gab4060-rot1.log
+```
+Taking a closer look at the `magcut[1-2]` values: Anja's response to comparing between these two different cuts (23.0 cut on the left and 23.5 cut on the right), was to say "they both look good - I'd go with the 23.5 cut."
+<a data-flickr-embed="true"  href="https://www.flickr.com/photos/128135059@N06/43111801302/in/dateposted-public/" title="cmd2_right23.5cut-left23cut"><img src="https://farm2.staticflickr.com/1768/43111801302_19ec254bb6_z.jpg" width="640" height="340" alt="cmd2_right23.5cut-left23cut"></a>
 
 ### red sequence fit params
 Need refit (`-R`) option in order to implement new cut.
