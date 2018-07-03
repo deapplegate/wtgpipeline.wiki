@@ -1,4 +1,4 @@
-`run_redsequence.sh` is our red-sequence (RS) finder that needs some by-hand tweaking most of the time. There are several different input options which you can use to fine-tune the cut parameters/mags used/regions of image/etc. to get the best fit. Use `run_redsequence.sh` after `prep_lensing.sh` and before `numdens_profile.sh`!
+`run_redsequence.sh` is our red-sequence (RS) finder that works by fitting for a sequence from two different color vs. magnitude diagrams. It usually needs some by-hand tweaking to get the selection parameters just right. There are several different input options which you can use to fine-tune the cut parameters/mags used/regions of image/etc. to get the best fit. Use `run_redsequence.sh` after `prep_lensing.sh` and before `numdens_profile.sh`!
 
 Settings are saved in this file: `${LENSDIR}/redseq_all.params`
 
