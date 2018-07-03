@@ -24,6 +24,8 @@ Improving upon this took widening the radial range, changing the fit-range for t
 ```
 ./run_redsequence.sh -c MACS1115+01 -f W-C-RC -e gabodsid1554 -R -w -d 350 -m 22.75
 ```
+The final result has a slope that's much closer to what you would draw-in by-eye.
+<a data-flickr-embed="true"  href="https://www.flickr.com/photos/128135059@N06/41368994220/in/dateposted-public/" title="Screenshot from 2018-07-02 18-13-49"><img src="https://farm2.staticflickr.com/1763/41368994220_93a76949b1_z.jpg" width="640" height="335" alt="Screenshot from 2018-07-02 18-13-49">
 
 Here is another example (MACS0416 or MACS1226, I dont remember) of a fit-range that's pretty good.
 ```
