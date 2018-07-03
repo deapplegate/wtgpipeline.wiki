@@ -60,6 +60,32 @@ The final result has a slope that's much closer to what you would draw-in by-eye
 Sometimes it's necessary, as it was with MACS1115+01, to change the `radcut` from the default 240" (green ring), to something larger like 350" (blue ring), especially if there are masks in the way. You might also want something smaller like 180" (cyan ring), especially if it's a very high-z cluster with a limited radial range.
 <a data-flickr-embed="true"  href="https://www.flickr.com/photos/128135059@N06/29291450658/in/dateposted-public/" title="Screenshot from 2018-07-02 17-11-55"><img src="https://farm1.staticflickr.com/916/29291450658_9b17d4dd3d_z.jpg" width="640" height="532" alt="Screenshot from 2018-07-02 17-11-55"></a>
 
+Here is a comparison of the OLD and NEW RS settings (i.e. of `/nfs/slac/g/ki/ki05/anja/SUBARU/MACS1115+01/LENSING_W-C-RC_W-C-RC_aper/good/redseq_all.params` and `~/data/MACS1115+01/LENSING_W-C-RC_W-C-RC_aper/gabodsid1554/redseq_all.params`)
+
+OLD MACS1115+01 params | NEW MACS1115+01 params
+---------------------- | ----------------------
+lenslimit:   24.8      | lenslimit:   24.6
+magcut1:     23        | magcut1:     22.75
+magcut2:     23        | magcut2:     22.0
+radcut:      240       | radcut:      350
+xmag:        W-C-RC    | xmag:        W-C-RC
+bluemag:     W-J-V     | bluemag:     W-J-B
+greenmag:    W-C-RC    | greenmag:    W-J-V
+redmag:      W-C-IC    | redmag:      W-C-RC
+xlimit:      25.9      | xlimit:      26.3
+bluelimit:   26.1      | bluelimit:   26.5
+greenlimit:  25.9      | greenlimit:  26.3
+redlimit:    25.3      | redlimit:    26.3
+deltared1:   0.1       | deltared1:   0.15
+deltared2:   0.12      | deltared2:   0.15
+deltablue1:  0.22      | deltablue1:  0.2
+deltablue2:  0.12      | deltablue2:  0.2
+brightcut:   22.0      | brightcut:   22.0
+prefilt1:	       | prefilt1:
+prefilt2:	       | prefilt2:
+dwarfcut:    0         | dwarfcut:    0
+W-S-I+  not present    | W-S-I+  present
+
 ### Example of MACS1226
 Here is another example (MACS1226) of a fit-range that's pretty good. There were attempts at using two different coadd-types for lensing, giving these best runs:
 ```
