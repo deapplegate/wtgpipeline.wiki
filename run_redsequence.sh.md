@@ -60,8 +60,8 @@ The final result has a slope that's much closer to what you would draw-in by-eye
 Sometimes it's necessary, as it was with MACS1115+01, to change the `radcut` from the default 240" (green ring), to something larger like 350" (blue ring), especially if there are masks in the way. You might also want something smaller like 180" (cyan ring), especially if it's a very high-z cluster with a limited radial range.
 <a data-flickr-embed="true"  href="https://www.flickr.com/photos/128135059@N06/29291450658/in/dateposted-public/" title="Screenshot from 2018-07-02 17-11-55"><img src="https://farm1.staticflickr.com/916/29291450658_9b17d4dd3d_z.jpg" width="640" height="532" alt="Screenshot from 2018-07-02 17-11-55"></a>
 
-### Example of MACS0416/MACS1226
-Here is another example (MACS0416 or MACS1226, I dont remember) of a fit-range that's pretty good.
+### Example of MACS1226
+Here is another example (MACS1226) of a fit-range that's pretty good. There were attempts at using two different coadd-types for lensing, giving these best runs:
 ```
 ./run_redsequence.sh -c ${cluster} -f ${filter} -e good -b W-J-V -g W-C-RC -r W-C-IC -l 0.20 -k 0.1 -m 23.5 -n 23.5 -R -w 2>&1 | tee -a OUT-run_redsequence.good.log
 
