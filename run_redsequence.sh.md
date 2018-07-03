@@ -1,5 +1,4 @@
-# Red-Sequence Finder
-`run_redsequence.sh` is our red-sequence finder that needs some by-hand tweaking most of the time. There are several different input options which you can use to fine-tune the cut parameters/mags used/regions of image/etc. to get the best fit. Use `run_redsequence.sh` after `prep_lensing.sh` and before `numdens_profile.sh`!
+`run_redsequence.sh` is our red-sequence (RS) finder that needs some by-hand tweaking most of the time. There are several different input options which you can use to fine-tune the cut parameters/mags used/regions of image/etc. to get the best fit. Use `run_redsequence.sh` after `prep_lensing.sh` and before `numdens_profile.sh`!
 
 Settings are saved in this file: `${LENSDIR}/redseq_all.params`
 
@@ -15,7 +14,7 @@ cat /nfs/slac/g/ki/ki05/anja/SUBARU/MACS1115+01/LENSING_W-J-V_W-J-V_aper/good/re
 xv /nfs/slac/g/ki/ki05/anja/SUBARU/MACS1115+01/LENSING_W-J-V_W-J-V_aper/good/cmd_[1-2].png &
 ```
 
-### red sequence fit params
+## red sequence fit params
 Need refit (`-R`) option in order to implement new cut.
 
 You can see `faintcut` chooses the range over which the RS fit takes place (it's the blue bar in the redsequence selection region). Note that this is different from the detection limit (the green bar), which is set by the value of `detectmag`. You don't change `detectmag`, it comes from an outside file written by `prep_lensing.sh`.
@@ -45,8 +44,8 @@ input | name         | description
     R | refit        | Re-run the fit 
     w | draw         | display the plots ( selection histograms, cutplot1, and cutplot2)
 
-### How good is good enough?
-#### Example of MACS1115+01
+## How good is good enough?
+### Example of MACS1115+01
 Here is an `run_redsequence.sh` example (of MACS1115+01 at z=0.355), which was half-good on the first try.
 Left-side: Slope is off by a bit, fix this. Right-side: this looks pretty good!
 <a data-flickr-embed="true"  href="https://www.flickr.com/photos/128135059@N06/42443220194/in/dateposted-public/" title="macs1115_rs"><img src="https://farm1.staticflickr.com/846/42443220194_f9e7ed8f86_z.jpg" width="640" height="361" alt="macs1115_rs">
@@ -61,7 +60,7 @@ The final result has a slope that's much closer to what you would draw-in by-eye
 Sometimes it's necessary, as it was with MACS1115+01, to change the `radcut` from the default 240" (green ring), to something larger like 350" (blue ring), especially if there are masks in the way. You might also want something smaller like 180" (cyan ring), especially if it's a very high-z cluster with a limited radial range.
 <a data-flickr-embed="true"  href="https://www.flickr.com/photos/128135059@N06/29291450658/in/dateposted-public/" title="Screenshot from 2018-07-02 17-11-55"><img src="https://farm1.staticflickr.com/916/29291450658_9b17d4dd3d_z.jpg" width="640" height="532" alt="Screenshot from 2018-07-02 17-11-55"></a>
 
-#### Example of MACS0416/MACS1226
+### Example of MACS0416/MACS1226
 Here is another example (MACS0416 or MACS1226, I dont remember) of a fit-range that's pretty good.
 ```
 ./run_redsequence.sh -c ${cluster} -f ${filter} -e good -b W-J-V -g W-C-RC -r W-C-IC -l 0.20 -k 0.1 -m 23.5 -n 23.5 -R -w 2>&1 | tee -a OUT-run_redsequence.good.log
