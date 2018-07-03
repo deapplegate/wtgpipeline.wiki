@@ -28,6 +28,12 @@ input | name         | description
     b | blue         | blue-color filter (usually bluemag: W-J-B or W-J-V)
     g | green        | green-color filter (usually greenmag: W-J-V or W-C-RC)
     r | red          | red-color filter (usually redmag: W-C-RC or W-C-IC/W-S-I+)
+
+
+
+
+
+
     m | magcut1      | limiting magnitude applied to xmag in color#1 vs. xmag plot ("cutplot1" for short)
     n | magcut2      | limiting magnitude applied to xmag in color#2 vs. xmag plot ("cutplot2" for short)
     d | radcut       | maximum galaxy radius from cluster center in arcsec (default: 240")
@@ -38,8 +44,8 @@ input | name         | description
     i | brightcut    | brightness limit (i.e. assert that ${detectmag} > ${brightcut}) (default: brightcut=22.0)
     t | extrs1       | after fit writes to ${LENSDIR}/redseqfit_1, overwrite it with cp ${extrs1} ${LENSDIR}/redseqfit_1
     s | extrs2       | after fit writes to ${LENSDIR}/redseqfit_2, overwrite it with cp ${extrs2} ${LENSDIR}/redseqfit_2
-    p | prefilt1     | for cutplot1, instead of fitting RS on ${IMAGE}_galaxies.cat, filter that catalog using cuts in ${prefilt1}
-    q | prefilt2     | for cutplot2, instead of fitting RS on ${IMAGE}_galaxies.cat, filter that catalog using cuts in ${prefilt2}
+    p | prefilt1     | for cutplot1, filter ${IMAGE}_galaxies.cat using cuts in ${prefilt1} before fitting RS
+    q | prefilt2     | for cutplot2, filter ${IMAGE}_galaxies.cat using cuts in ${prefilt1} before fitting RS cuts in ${prefilt2}
     a | dwarfcut     | ...doesn't matter...
     R | refit        | Re-run the fit 
     w | draw         | display the plots ( selection histograms, cutplot1, and cutplot2)
