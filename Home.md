@@ -13,7 +13,7 @@ In order to get cluster lensing masses, you're going to have to work your way th
 9. Photometric Measurement and Calibration
 10. Photometric Redshifts
 
-Steps 11 (measure CC masses) and 12 (measure p(z) masses) are yet to come.
+Steps 11 (measure CC masses) and 12 (measure p(z) masses) are on the gravitas repo: https://github.com/arwright3/gravitas
 
 These are the image processing steps that come before lensing measurements are made:
 
@@ -83,6 +83,16 @@ Once lensing measurements have been completed, there are other important steps l
 * [Running BPZ on COSMOS field](https://github.com/deapplegate/wtgpipeline/wiki/BPZ-and-the-COSMOS-field)
 
 Other pages might be helpful to understand what's going on in the code. E.g. https://github.com/deapplegate/wtgpipeline/wiki/Code-Comment-Syntax
+
+## Everything you need to know in order to run the Weighing the Giants pipeline
+
+In case anyone ever needs to be able to run the Weighing the Giants cluster lensing mass pipeline, it's almost all on this github repo and the gravitas repo (https://github.com/arwright3/gravitas). Here are some other pieces of the pipeline that are called in this code, but aren't included in the repo. You can email me if you need them:
+
+* useful archive checker: `telarchive-1.8.2`
+* Brighter-Fatter correction from Augustine: `SoftForAdam` and `filter_adam`
+* sdfred Subaru pipeline (ctcorr is short for cross-talk corrector): `sdfred20130924_mf2` , `ctcorr20140102.tar.gz`, and `sdfredSH`
+* Some useful sextractor stuff: `sextractimtools`
+* BigMacs pre-Panstarrs: `big-macs-calibrate`
 
 ***
 
