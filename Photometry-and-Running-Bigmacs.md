@@ -26,14 +26,19 @@ export cluster=MACS1226+21 ;export INSTRUMENT=SUBARU ;export SUBARUDIR=/nfs/slac
 export detect_filter=W-C-RC;export lensing_filter=W-C-RC
 ./adam_do_photometry_final_starcat.sh ${cluster} ${detect_filter} ${lensing_filter} aper PHOTO 2>&1 | tee -a OUT-photometry-PHOTO.log
 ```
-Then, after it's verified that the output in `~/data/photlogs/` shows that everything has run fine, then you can run the final steps all in one:
+Then, after it's verified that the output in `~/data/photlogs/` shows that everything has run fine, then you can run the middle steps all in one:
 ```
 ./adam_do_photometry_final_starcat.sh ${cluster} ${detect_filter} ${lensing_filter} aper MERGE STARS SDSS SHAPES
 #or you might not need the SDSS mode
-
+```
+Then you'll have to jump on over to the `ldaclensing` directory to do the [first few steps](https://github.com/arwright3/gravitas/wiki/ldaclensing-part-%231:-Crossfold-Polynomial-Order-Selection) there.
+```
 cd ~/gravitas/ldaclensing/
 ... do crossfold poly order selection ...
 ... get PureStarCalib catalog ...
+```
+And then finally return to do the BIGMACS ZP calculation:
+```
 cd ~/wtgpipeline/
 ./adam_do_photometry_final_starcat.sh ${cluster} ${detect_filter} ${lensing_filter} aper BIGMACSCALIB BIGMACSAPPLY
 ```
