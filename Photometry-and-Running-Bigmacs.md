@@ -1,17 +1,20 @@
 ## Photometry Scripts
 
-The main photometry script, which measures the magnitudes of each detection in each filter and then calibrates those mags with bigmacs, is `adam_do_photometry.sh`. <p> <code>adam_do_photometry.sh</code> has been modified from the previous script <code>do_photometry.sh</code> with these upgrades:</p>
+The main photometry script, which measures the magnitudes of each detection in each filter and then calibrates those mags with bigmacs, is `adam_do_photometry_final_starcat.sh`. <p> <code>adam_do_photometry_final_starcat.sh</code> has been modified from the previous script <code>do_photometry.sh</code> with these upgrades:</p>
 <ol>
+	<li>now uses the purer sample of stars for BIGMACS ZP, by jumping ahead to `ldacpipeline/` to get a `PureStarCalib` catalog before getting the ZPs. </li>
+	<li>now has a `SHAPES` mode as well</li>
 	<li>runs the newest Bigmacs version of the SLR</li>
 	<li>uses the &quot;*_APER1-*&quot; scalar column (the second component of the &quot;*_APER-*&quot; vector in the ldac catalogs)</li>
 	<li>writes the ZP and ZP_ERR into image headers (all <code>coadd.fits</code> files) in addition to applying them to the catalogs</li>
 </ol>
-<p>This script has 6 modes which must be run in order:</p>
+<p>This script has 7 modes which must be run in order:</p>
 <ol>
 	<li>PHOTO: measures photometry</li>
 	<li>MERGE: combine catalogs from different filters into one </li>
 	<li>STARS: identifies stars</li>
 	<li>SDSS: matches catalog to SDSS</li>
+	<li>SHAPES: measures shapes/ellipticities for later `ldaclensing/` scripts</li>
 	<li>BIGMACSCALIB: runs Bigmacs to get&nbsp;zp&#39;s for each band&nbsp;</li>
 	<li>BIGMACSAPPLY: apply the zp&#39;s to the catalogs (mag -&gt; mag + zp)</li>
 </ol>
@@ -21,17 +24,23 @@ After making sure that all of the filters for this cluster are included in `clus
 ```
 export cluster=MACS1226+21 ;export INSTRUMENT=SUBARU ;export SUBARUDIR=/nfs/slac/g/ki/ki18/anja/SUBARU/
 export detect_filter=W-C-RC;export lensing_filter=W-C-RC
-./adam_do_photometry.sh ${cluster} ${detect_filter} ${lensing_filter} aper PHOTO 2>&1 | tee -a OUT-photometry-PHOTO.log
+./adam_do_photometry_final_starcat.sh ${cluster} ${detect_filter} ${lensing_filter} aper PHOTO 2>&1 | tee -a OUT-photometry-PHOTO.log
 ```
 Then, after it's verified that the output in `~/data/photlogs/` shows that everything has run fine, then you can run the final steps all in one:
 ```
-./adam_do_photometry.sh ${cluster} ${detect_filter} ${lensing_filter} aper MERGE STARS BIGMACSCALIB BIGMACSAPPLY
-#or is it?: ./adam_do_photometry.sh ${cluster} ${detect_filter} ${lensing_filter} aper MERGE STARS SDSS BIGMACSCALIB BIGMACSAPPLY
+./adam_do_photometry_final_starcat.sh ${cluster} ${detect_filter} ${lensing_filter} aper MERGE STARS SDSS SHAPES
+#or you might not need the SDSS mode
+
+cd ~/gravitas/ldaclensing/
+... do crossfold poly order selection ...
+... get PureStarCalib catalog ...
+cd ~/wtgpipeline/
+./adam_do_photometry_final_starcat.sh ${cluster} ${detect_filter} ${lensing_filter} aper BIGMACSCALIB BIGMACSAPPLY
 ```
 
 <h2>Bigmacs: running the program and understanding the output</h2>
 <p>The last two modes run Bigmacs, and can be run like this:</p>
-<p><code>./adam_do_photometry.sh ${cluster} ${detect_filter} ${lensing_filter} aper MERGE STARS BIGMACSCALIB BIGMACSAPPLY 2&gt;&amp;1 | tee -a OUT-adam_do_photometry-MERGE_STARS_BIGMACSCALIB_BIGMACSAPPLY.log</code></p>
+<p><code>./adam_do_photometry_final_starcat.sh ${cluster} ${detect_filter} ${lensing_filter} aper BIGMACSCALIB BIGMACSAPPLY 2&gt;&amp;1 | tee -a OUT-adam_do_photometry-BIGMACS.log</code></p>
 <p>For real Bigmacs output data, see example directory here:<br />
 	<code>/nfs/slac/g/ki/ki18/anja/SUBARU/MACS1226+21/PHOTOMETRY_W-C-RC_aper</code></p>
 <p>After completing the first three steps in the photometry script I have these catalogs, which I need to use to get the zp&#39;s calibrated and applied:</p>
