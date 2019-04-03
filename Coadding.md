@@ -40,3 +40,6 @@ We can only read the flag values when detecting objects.  Since detection is don
 ## coaddition and swarp
 The primary tool used for coaddition is `swarp`. Where `scamp` left off (with astrometric calibrated headers), `swarp` now picks up. For more on the particular header keywords which are relevant for projection (e.g. the tranformation matrix, which is currently encoded in CD1_1,CD1_2,CD2_1,CD2_2, and was previously contained in CDELT1 and CDELT2, as well as the very simple things encoded within CTYPE1, CTYPE2, CRVAL1, CRVAL2, CRPIX1, CRPIX2, and EQUINOX) must be carried over from the `scamp` output, see here: http://www.stsci.edu/hst/HST_overview/documents/multidrizzle/ch44.html
  
+## fixing coadd headers
+it's hard to keep the book-keeping for the header keywords correct as you go, so you might need this: 
+see ~/wtgpipeline/adam-fix_coadd_headers/FIX_COADD_HEADERS
