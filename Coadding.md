@@ -43,3 +43,6 @@ The primary tool used for coaddition is `swarp`. Where `scamp` left off (with as
 ## fixing coadd headers
 it's hard to keep the book-keeping for the header keywords correct as you go, so you might need this: 
 see ~/wtgpipeline/adam-fix_coadd_headers/FIX_COADD_HEADERS
+
+## CHOOSE A LENSING BAND and PUT THE RIGHT COLUMNS IN THE RIGHT FILES
+see here: https://github.com/arwright3/gravitas/wiki/CHOOSE-A-LENSING-BAND-and-PUT-THE-RIGHT-COLUMNS-IN-THE-RIGHT-FILES
