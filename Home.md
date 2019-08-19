@@ -79,8 +79,8 @@ check the output plots in /nfs/slac/g/ki/ki18/anja/SUBARU/${cluster}/${filter}/S
 
 Once lensing measurements have been completed, there are other important steps like the ones which use the COSMOS catalog as a calibration tool:
 
-* [Quantifying the Mass Bias with COSMOS](https://github.com/deapplegate/wtgpipeline/wiki/Quantifying-Mass-Bias-with-COSMOS)
-* [Running BPZ on COSMOS field](https://github.com/deapplegate/wtgpipeline/wiki/BPZ-and-the-COSMOS-field)
+* [Running BPZ on COSMOS field (this is in wtgpipeline wiki, the important parts of this page should probably be transfered to the "Quantifying the Mass Bias with COSMOS" page) ](https://github.com/deapplegate/wtgpipeline/wiki/BPZ-and-the-COSMOS-field)
+* [Quantifying the Mass Bias with COSMOS](https://github.com/arwright3/gravitas/wiki/Quantifying-Mass-Bias-with-COSMOS)
 
 Other pages might be helpful to understand what's going on in the code. E.g. https://github.com/deapplegate/wtgpipeline/wiki/Code-Comment-Syntax
 
