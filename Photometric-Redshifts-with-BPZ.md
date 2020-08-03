@@ -29,6 +29,7 @@ It can be run by first introducing some of the needed variables with <code>bpz.i
 
 ## BPZ non-detections and non-observations
 **Note on magnitudes: for sextractor, both nonobs and nondet are -99 (for bpz unobs=-99 and undet=+99)**
+
 Here is my warning about BPZ non-dets and non-obs. This is important since there is a mistake in the BPZ documentation. The format is different depending on whether you give BPZ magnitudes or fluxes. To tell BPZ you're using mags, set the `MAG` option set to `yes`, to use fluxes set it to `no`.
 
 #### Magnitudes: `MAG` option set to `yes`
