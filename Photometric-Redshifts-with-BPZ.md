@@ -27,6 +27,40 @@ It can be run by first introducing some of the needed variables with <code>bpz.i
 </ul>
 <p>I could then use <code>adam_plot_bpz_output.py</code> to make plots evaluating how well the photo-z&#39;s performed if I wanted to.</p>
 
+## BPZ non-detections and non-observations
+here is my warning about BPZ non-dets and non-obs. This is important since there is a mistake in the BPZ documentation. The format is different depending on whether you give BPZ magnitudes or fluxes. To tell BPZ you're using mags, set the `MAG` option set to `yes`, to use fluxes set it to `no`.
+
+#### Magnitudes: `MAG` option set to `yes`
+If you're using mags, then you -99 is a non-obs and 99 is a non-det. You're supposed to set the mag error for a non-detection to the 1-sigma detection limit for your image in magnitudes. For non-observations you don't have to worry about the mag errors, BPZ never uses them.
+
+#### Fluxes: `MAG` option set to `no`
+If you're using fluxes, then BOTH non-obs and non-det should be given a flux of 0 (negative fluxes raise errors in bpz.py) and it's the flux error that determines if it's a non-det or a non-obs. Non-detections should be given the 1-sigma detection limit for your image in flux units. Non-observations should be given a flux error of zero.
+
+The documentation is unhelpful communicating this, it never tells you the format for fluxes and it has a mistake where it tells you the format for magnitudes. If you look here https://www.stsci.edu/~dcoe/BPZ/quickstart.html it says:
+	* format properly:
+		* m =  27.3, dm = 0.02 -- example of a detection
+		* m =  99.0, dm = 28.4 -- example of a non-detection: dm = 1-sigma detection limit
+		* m = -99.0, dm = 0    -- non-detection
+
+Actually that third line is the format for a non-obs, not a non-det, just wanted you to know so that it won't confuse you later.
+
+Anyway, you'll have to look at the version of sextractor you're using to see how yours handles these things, but for my version of sextractor, it gives negative fluxes sometimes. If the sextractor fluxes are <=0 and the flux error is positive, then it's a non-det (that flux error is probably good enough to use as an input for BPZ) and it gives you negative flux errors for non-observations. My script that takes sextractor output catalogs and then converts them into something useful for BPZ input catalogs is here: /u/ki/awright/wtgpipeline/adam_bigmacs_apply_zps_and_add_NFILT.py (it applies zeropoints and makes special BPZ magnitude/fluxes), and my script that runs BPZ is here: /u/ki/awright/gravitas/photoz_analysis/adam_bpz_wrapper_v2.py. You might find these useful, but you might not...I'm not sure if you're still using ldac catalog formats or not, but I am (unfortunately).
+
+
+#### code for `MAG` option set to `yes`
+```
+unobs=-99. #Objects not observed
+undet= 99.  #Objects not detected
+no_seen=equal(f_obs,undet)
+no_observed=equal(f_obs,unobs)
+```
+
+#### code for `MAG` option set to `no`   
+```
+no_seen=equal(f_obs,0.)*greater(ef_obs,0.)
+no_observed=equal(f_obs,0.)*equal(ef_obs,0.)
+```
+
 ## BPZ and photometric zero-points
 
 BPZ does fit photo ZPs by default even if you don't pass in spectra. It's just based on a simple ratio (best-fit model flux)/(measured flux). It prints the ZPs it fits along with the output under the name "dmag", but these are not a free-parameter in the code or anything like that, really more of a sanity-check.
