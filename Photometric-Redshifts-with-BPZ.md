@@ -28,7 +28,8 @@ It can be run by first introducing some of the needed variables with <code>bpz.i
 <p>I could then use <code>adam_plot_bpz_output.py</code> to make plots evaluating how well the photo-z&#39;s performed if I wanted to.</p>
 
 ## BPZ non-detections and non-observations
-here is my warning about BPZ non-dets and non-obs. This is important since there is a mistake in the BPZ documentation. The format is different depending on whether you give BPZ magnitudes or fluxes. To tell BPZ you're using mags, set the `MAG` option set to `yes`, to use fluxes set it to `no`.
+* Note on magnitudes: for sextractor, both nonobs and nondet are -99 (for bpz unobs=-99 and undet=+99)*
+Here is my warning about BPZ non-dets and non-obs. This is important since there is a mistake in the BPZ documentation. The format is different depending on whether you give BPZ magnitudes or fluxes. To tell BPZ you're using mags, set the `MAG` option set to `yes`, to use fluxes set it to `no`.
 
 #### Magnitudes: `MAG` option set to `yes`
 If you're using mags, then you -99 is a non-obs and 99 is a non-det. You're supposed to set the mag error for a non-detection to the 1-sigma detection limit for your image in magnitudes. For non-observations you don't have to worry about the mag errors, BPZ never uses them.
@@ -37,6 +38,7 @@ If you're using mags, then you -99 is a non-obs and 99 is a non-det. You're supp
 If you're using fluxes, then BOTH non-obs and non-det should be given a flux of 0 (negative fluxes raise errors in bpz.py) and it's the flux error that determines if it's a non-det or a non-obs. Non-detections should be given the 1-sigma detection limit for your image in flux units. Non-observations should be given a flux error of zero.
 
 The documentation is unhelpful communicating this, it never tells you the format for fluxes and it has a mistake where it tells you the format for magnitudes. If you look here https://www.stsci.edu/~dcoe/BPZ/quickstart.html it says:
+
 	* format properly:
 		* m =  27.3, dm = 0.02 -- example of a detection
 		* m =  99.0, dm = 28.4 -- example of a non-detection: dm = 1-sigma detection limit
