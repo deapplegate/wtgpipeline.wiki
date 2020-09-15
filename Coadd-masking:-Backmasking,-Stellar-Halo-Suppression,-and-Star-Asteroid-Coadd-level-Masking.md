@@ -110,3 +110,8 @@ Once all the backmasking/autosuppression is done and the coadds are re-made, the
 ## edge masking for all bands
 1. copy over a template/previous mask and adjust it: `cp ~/wtgpipeline/coadd_W-J-V_Zw2089_good.edgemask.reg ${SUBARUDIR}/${cluster}/masks/coadd_${filter}_${cluster}_all.edgemask.reg`
 2. then fix it in ds9: `ds9 -cmap bb -zscale ${SUBARUDIR}/${cluster}/${filter}/SCIENCE/coadd_${cluster}_all/coadd.fits -regions load ${SUBARUDIR}/${cluster}/masks/coadd_${filter}_${cluster}_all.edgemask.reg &`
+
+## REMS masking of RXJ2129 (based on differences between coadds)
+1. Make the masks using `coadd_CR_removal.py`
+2. Use `do_REMS_masks_RXJ2129.py` to Apply the masks to resampled weights and flag files like those following the pattern `/u/ki/awright/my_data/SUBARU/RXJ2129/W-C-RC/SCIENCE/coadd_RXJ2129_all/SUPA0*sub.flag.*resamp*.fits`
+3. Use `do_coadd_RXJ2129_after_REMS_mask.sh` to re-make coadds WITHOUT overwriting the resampled weight/flag files
