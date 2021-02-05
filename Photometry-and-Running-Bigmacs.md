@@ -68,8 +68,8 @@ cd ~/wtgpipeline/
 <p>Then the BIGMACSAPPLY mode calibrates the magnitudes in the catalog using the zps calculated by Bigmacs. The zps are saved to the cat headers, and the images (coadd.fits) headers, as well as applying ZPs from <code>${photdir}/${cluster}.bigmacs_cleaned_offsets.list</code> to the catalogs (mag -&gt; mag + zp)</p>
 <p>It is run like this:</p>
 <ul>
-	<li><code>./adam_bigmacs-apply_zps.py -i ${photdir}/${cluster}.stars.split_apers.cat -o ${photdir}/${cluster}.stars.calibrated.cat -z ${photdir}/${cluster}.bigmacs_cleaned_offsets.list</code></li>
-	<li><code>./adam_bigmacs-apply_zps.py -i ${photdir}/${cluster}.unstacked.split_apers.cat -o ${photdir}/${cluster}.calibrated.cat -z ${photdir}/${cluster}.bigmacs_cleaned_offsets.list</code></li>
+	<li><code>.adam_bigmacs_apply_zps_and_add_NFILT.py  -i ${photdir}/${cluster}.stars.split_apers.cat -o ${photdir}/${cluster}.stars.calibrated.cat -z ${photdir}/${cluster}.bigmacs_cleaned_offsets.list</code></li>
+	<li><code>./adam_bigmacs_apply_zps_and_add_NFILT.py  -i ${photdir}/${cluster}.unstacked.split_apers.cat -o ${photdir}/${cluster}.calibrated.cat -z ${photdir}/${cluster}.bigmacs_cleaned_offsets.list</code></li>
 </ul>
 <p>And produces these outputs:</p>
 <ul>
