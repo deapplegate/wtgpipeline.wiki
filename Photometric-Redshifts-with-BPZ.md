@@ -74,3 +74,37 @@ If you want to pass in spectroscopic redshifts, I'm pretty sure you just have to
 
 Then you could probably play around with inputs to optimize things, but that's probably not needed. There is an example of this in the BPZ test/example scripts which should tell you what you need to know here:
 http://www.stsci.edu/~dcoe/BPZ/test.html
+
+## BPZ hybrid magnitudes
+In `adam_bpz_wrapper_v2.py` this func includes a HYBRID W-S-I+ column in there if there is no W-S-I+ data for this cluster:
+```
+def add_dummy_ifilter(catalog, outputfile):
+    ''' This puts SeqNr in the first column. And it drops the "APER-" columns while keeping the "APER1-" columns
+        NEW : This function in also adds "new Subaru W-S-I+ filter" in there if it's not there already '''
+
+    cols = []
+    tables = pyfits.open(catalog)['OBJECTS']
+
+    for col in ['SeqNr']:
+        array = tables.data.field(col)
+        arshape = array.shape
+        cols.append(pyfits.Column(name=col, format = 'J', array = array))
+
+    already_there=False
+    for column in tables.columns:
+        if column.name=='SeqNr':continue
+        if "APER-" in column.name:
+                print outputfile+" won't contain this column: ",column.name
+                continue
+        if "W-S-I+" in column.name:
+                already_there=True
+        cols.append(column)
+
+    #what to do if W-S-I+ isn't there. Add in flux=0 and fluxerr=0
+    if already_there==False:
+        #all would be non-observations (nonobs==0 for bpz and nonobs==-99 for sextractor flux/mag/fluxerr/magerr
+        cols.append(pyfits.Column(name="MAG_APER1-SUBARU-10_3-1-W-S-I+",format='1E',array=numpy.zeros(arshape)-99))
+        cols.append(pyfits.Column(name="MAGERR_APER1-SUBARU-10_3-1-W-S-I+",format='1E',array=numpy.zeros(arshape)))
+        cols.append(pyfits.Column(name="FLUX_APER1-SUBARU-10_3-1-W-S-I+",format='1E',array=numpy.zeros(arshape)-99))
+        cols.append(pyfits.Column(name="FLUXERR_APER1-SUBARU-10_3-1-W-S-I+",format='1E',array=numpy.zeros(arshape)-99))                                                                       cols.append(pyfits.Column(name="FLUX_APER1-SUBARU-10_3-1-W-S-I+_bpz_inputs",format='1E',array=numpy.zeros(arshape)))                                                                         cols.append(pyfits.Column(name="FLUXERR_APER1-SUBARU-10_3-1-W-S-I+_bpz_inputs",format='1E',array=numpy.zeros(arshape)))                                                                  print 'add_dummy_ifilter| len(cols)=',len(cols)                                                                                                                                              hdu = pyfits.PrimaryHDU()                                                                                                                                                                    #old#hduSTDTAB = pyfits.BinTableHDU.from_columns(cols)                                                                                                                                       hduSTDTAB = pyfits.BinTableHDU.from_columns(cols)                                                                                                                                            hdulist = pyfits.HDUList([hdu,hduSTDTAB])                                                                                                                                                    hdulist[1].header['EXTNAME']='OBJECTS'                                                                                                                                                       print 'add_dummy_ifilter| outputfile=',outputfile                                                                                                                                            hdulist.writeto(outputfile,overwrite=True)
+```
