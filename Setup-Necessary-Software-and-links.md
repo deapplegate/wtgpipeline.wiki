@@ -10,16 +10,18 @@ This repo is not entirely stand-alone, you'll need three github repos working to
 2. https://github.com/arwright3/gravitas      : has stuff for calulating CC masses, p(z) masses, and Cosmos Mass Bias
 3. https://github.com/arwright3/quick         : has some general tools you'll likely need (e.g. imagetools.py and cattools.py)
 
-You'll need tools from each of these directories, and the easiest way to do this is with links. Since github doesn't like repos that link outside the repo, I've included a script called `setup_symlinks.sh` to help you get the right links in place. This should also make the `sys.path.append('/u/ki/awright/InstallingSoftware/pythons')` or `sys.path.append('/u/ki/awright/quick/pythons')` in many of the python paths unnecessray, which would be nice since searching through that path takes like 5 seconds now! This will link needed files for you, you just have to run it once! Among others, all of the scripts listed in the `quick/pythons/pythons_to_link.list` file will all be included.
+In order to get everything to work, you're going to have to make sure you clone my `quick` `gravitas` and `wtgpipeline` repos as well.
+You'll need tools from each of these directories, and the easiest way to do this is with links. Since github doesn't like repos that link outside the repo, I've included a script called `setup_symlinks.sh` to help you get the right links in place.
+
+**Note: this script isn't as important anymore, at least not for the `quick` and `gravitas` repo. Instead you should place paths to the quick/gravitas/wtgpipeline repos in your `.bash_profile` like this:**
+```
+export quickpypath=/u/ki/awright/quick/pythons/
+export gravitaspath=/u/ki/awright/gravitas/                                                                          export wtgpipelinepath=/u/ki/awright/wtgpipeline/
+```
+**For most python scripts this should take care of everything since we've placed a `sys.path.append(os.environ['quickpypath'])` in the scripts importing modules from that repo, likewise for gravitas and wtgpipeline.**
 
 
-Ricardo, in order to get everything to work, you'll have to run setup_symlinks.sh in both the `wtgpipeline` and `gravitas` repos. You're going to have to make sure you clone my `quick` repo as well. First set the paths like this:
-```
-wtgpipeline_repo_path=...
-gravitas_repo_path=...
-quick_repo_path=...
-```
-Use setup_symlinks.sh to get the necessary links like this:
+Then use setup_symlinks.sh to get the necessary links to `.sh` and other non-python scripts like this:
 
 ```
 ## make links in wtgpipeline/
