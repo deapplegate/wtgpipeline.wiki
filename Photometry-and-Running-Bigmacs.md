@@ -1,3 +1,5 @@
+See [Shuang's updated bigmacs repo](https://github.com/shuang92/big-macs-calibrate) for an updated version of the ZP code.
+
 ## Photometry Scripts
 
 The main photometry script, which measures the magnitudes of each detection in each filter and then calibrates those mags with bigmacs, is `adam_do_photometry_final_starcat.sh`. <p> <code>adam_do_photometry_final_starcat.sh</code> has been modified from the previous script <code>do_photometry.sh</code> with these upgrades:</p>
